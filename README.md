@@ -90,6 +90,8 @@ complaint-intelligence/
 │   ├── raw/
 │   └── processed/
 │
+├── models/
+│
 ├── notebooks/
 │
 ├── reports/
