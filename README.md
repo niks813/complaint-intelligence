@@ -112,9 +112,9 @@ complaint-intelligence/
 
 <ins>In Progress – Data Preparation Completed</ins>
 
-The cleaned dataset, exploratory analysis, label analysis, duplicate handling, and final modeling dataset preparation have been completed.
+The cleaned dataset, exploratory analysis, label analysis, duplicate handling, final modeling dataset preparation and creation of stratified training, validation, and test datasets have been completed.
 
-The next stage is to create stratified training, validation, and test datasets, followed by NLP feature extraction and baseline model development.
+The next stage is to create NLP feature extraction and baseline model development.
 
 Model performance, optimization, and the AI-powered assistance component are yet to be implemented.
 
