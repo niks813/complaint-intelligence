@@ -59,6 +59,7 @@ The raw and processed datasets are excluded from this repository.
 - Identified duplicate narratives and narratives associated with conflicting product labels.
 - Removed conflicting-label groups and redundant duplicate narratives.
 - Created the final modeling dataset containing complaint narratives and their corresponding product labels.
+- Created train, validation and test datasets by splitting the modeling dataset with target label stratification so target proportion remains same across datasets.
 
 ### Modeling Dataset Summary
 
