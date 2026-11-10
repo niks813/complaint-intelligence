@@ -1,0 +1,100 @@
+
+=================================================================
+CLASSIFICATION REPORT: C=0.01
+=================================================================
+                                                                              precision    recall  f1-score   support
+
+                                                 Checking or savings account       0.77      0.40      0.52      3827
+                                                 Credit card or prepaid card       0.74      0.56      0.64      6281
+Credit reporting, credit repair services, or other personal consumer reports       0.64      0.96      0.77     23968
+                                                             Debt collection       0.78      0.65      0.71     10829
+                          Money transfer, virtual currency, or money service       1.00      0.00      0.00      1802
+                                                                    Mortgage       0.83      0.69      0.75      5115
+                                   Payday loan, title loan, or personal loan       0.00      0.00      0.00      1050
+                                                                Student loan       0.67      0.00      0.00      1604
+                                                       Vehicle loan or lease       0.00      0.00      0.00      1498
+
+                                                                    accuracy                           0.69     55974
+                                                                   macro avg       0.60      0.36      0.38     55974
+                                                                weighted avg       0.69      0.69      0.64     55974
+
+
+=================================================================
+CLASSIFICATION REPORT: C=0.1
+=================================================================
+                                                                              precision    recall  f1-score   support
+
+                                                 Checking or savings account       0.77      0.78      0.77      3827
+                                                 Credit card or prepaid card       0.78      0.80      0.79      6281
+Credit reporting, credit repair services, or other personal consumer reports       0.84      0.91      0.87     23968
+                                                             Debt collection       0.80      0.79      0.79     10829
+                          Money transfer, virtual currency, or money service       0.84      0.59      0.70      1802
+                                                                    Mortgage       0.84      0.90      0.87      5115
+                                   Payday loan, title loan, or personal loan       0.92      0.17      0.28      1050
+                                                                Student loan       0.89      0.63      0.74      1604
+                                                       Vehicle loan or lease       0.80      0.41      0.54      1498
+
+                                                                    accuracy                           0.82     55974
+                                                                   macro avg       0.83      0.66      0.71     55974
+                                                                weighted avg       0.82      0.82      0.81     55974
+
+
+=================================================================
+CLASSIFICATION REPORT: C=1
+=================================================================
+                                                                              precision    recall  f1-score   support
+
+                                                 Checking or savings account       0.81      0.83      0.82      3827
+                                                 Credit card or prepaid card       0.81      0.83      0.82      6281
+Credit reporting, credit repair services, or other personal consumer reports       0.88      0.91      0.90     23968
+                                                             Debt collection       0.83      0.83      0.83     10829
+                          Money transfer, virtual currency, or money service       0.82      0.72      0.77      1802
+                                                                    Mortgage       0.90      0.92      0.91      5115
+                                   Payday loan, title loan, or personal loan       0.75      0.43      0.55      1050
+                                                                Student loan       0.87      0.76      0.81      1604
+                                                       Vehicle loan or lease       0.78      0.63      0.69      1498
+
+                                                                    accuracy                           0.85     55974
+                                                                   macro avg       0.83      0.76      0.79     55974
+                                                                weighted avg       0.85      0.85      0.85     55974
+
+
+=================================================================
+CLASSIFICATION REPORT: C=10
+=================================================================
+                                                                              precision    recall  f1-score   support
+
+                                                 Checking or savings account       0.81      0.83      0.82      3827
+                                                 Credit card or prepaid card       0.82      0.83      0.82      6281
+Credit reporting, credit repair services, or other personal consumer reports       0.89      0.91      0.90     23968
+                                                             Debt collection       0.83      0.83      0.83     10829
+                          Money transfer, virtual currency, or money service       0.81      0.74      0.77      1802
+                                                                    Mortgage       0.91      0.92      0.92      5115
+                                   Payday loan, title loan, or personal loan       0.72      0.50      0.59      1050
+                                                                Student loan       0.87      0.78      0.82      1604
+                                                       Vehicle loan or lease       0.76      0.66      0.71      1498
+
+                                                                    accuracy                           0.86     55974
+                                                                   macro avg       0.82      0.78      0.80     55974
+                                                                weighted avg       0.86      0.86      0.86     55974
+
+
+=================================================================
+CLASSIFICATION REPORT: C=100
+=================================================================
+                                                                              precision    recall  f1-score   support
+
+                                                 Checking or savings account       0.81      0.82      0.81      3827
+                                                 Credit card or prepaid card       0.82      0.82      0.82      6281
+Credit reporting, credit repair services, or other personal consumer reports       0.89      0.91      0.90     23968
+                                                             Debt collection       0.82      0.83      0.83     10829
+                          Money transfer, virtual currency, or money service       0.79      0.74      0.76      1802
+                                                                    Mortgage       0.91      0.92      0.92      5115
+                                   Payday loan, title loan, or personal loan       0.69      0.51      0.59      1050
+                                                                Student loan       0.86      0.79      0.82      1604
+                                                       Vehicle loan or lease       0.75      0.67      0.71      1498
+
+                                                                    accuracy                           0.86     55974
+                                                                   macro avg       0.81      0.78      0.80     55974
+                                                                weighted avg       0.86      0.86      0.86     55974
+
