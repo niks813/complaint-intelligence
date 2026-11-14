@@ -1,0 +1,6 @@
+C,Accuracy,Macro-F1,Weighted-F1,Training Time,Iterations,Convergence Warning
+0.01,0.8065,0.6615,0.7938,136.26,12,False
+0.1,0.8526,0.779,0.8494,114.29,13,False
+1.0,0.8676,0.8048,0.8659,228.76,49,False
+5.0,0.8653,0.8023,0.8639,834.45,211,False
+10.0,0.8644,0.8015,0.863,1521.37,408,False
