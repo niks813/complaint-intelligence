@@ -1,0 +1,2 @@
+experiment_id,model,features,max_features,accuracy,macro_f1,weighted_f1,training_time_seconds,prediction_time_seconds,vocabulary_size,validation_records,number_of_categories
+20261120_121312,issue_sgd_hinge,TF-IDF unigrams and bigrams,150000,0.5636487162983623,0.2716911324422119,0.5364826606983386,86.44346070289612,0.8848073482513428,150000,55932,77
