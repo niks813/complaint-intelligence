@@ -1,0 +1,21 @@
+actual_issue,predicted_issue,count
+Problem with a credit reporting company's investigation into an existing problem,Incorrect information on your report,1760
+Incorrect information on your report,Problem with a credit reporting company's investigation into an existing problem,1168
+Attempts to collect debt not owed,Incorrect information on your report,705
+Written notification about debt,Attempts to collect debt not owed,491
+Incorrect information on your report,Attempts to collect debt not owed,481
+False statements or representation,Attempts to collect debt not owed,380
+Improper use of your report,Incorrect information on your report,304
+Took or threatened to take negative or legal action,Attempts to collect debt not owed,302
+Attempts to collect debt not owed,Written notification about debt,275
+Incorrect information on your report,Improper use of your report,253
+Problem with a lender or other company charging your account,Managing an account,214
+Struggling to pay mortgage,Trouble during payment process,195
+Problem with a credit reporting company's investigation into an existing problem,Attempts to collect debt not owed,194
+Closing an account,Managing an account,183
+Attempts to collect debt not owed,Problem with a credit reporting company's investigation into an existing problem,180
+Written notification about debt,Incorrect information on your report,161
+Communication tactics,Attempts to collect debt not owed,160
+Trouble during payment process,Struggling to pay mortgage,158
+False statements or representation,Incorrect information on your report,151
+Struggling to repay your loan,Dealing with your lender or servicer,140

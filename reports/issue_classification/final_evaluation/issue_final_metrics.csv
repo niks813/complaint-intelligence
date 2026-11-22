@@ -1,0 +1,2 @@
+model,test_samples,number_of_classes,accuracy,macro_precision,macro_recall,macro_f1,weighted_precision,weighted_recall,weighted_f1,prediction_time_sec
+LinearSVC_min_df5_C0.5_unweighted,55932,77,0.6431917328184223,0.44110608128103296,0.30650364906681954,0.3291539017434449,0.6306978095164714,0.6431917328184223,0.6277835122006579,23.163349866867065
