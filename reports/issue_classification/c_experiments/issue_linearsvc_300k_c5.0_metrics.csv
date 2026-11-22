@@ -1,0 +1,2 @@
+model,C,accuracy,macro_precision,macro_recall,macro_f1,weighted_precision,weighted_recall,weighted_f1,training_time_seconds,prediction_time_seconds,status
+LinearSVC,5.0,0.6285489522992205,0.3850009055816975,0.2992860740066305,0.32048623622885714,0.6136959025161566,0.6285489522992205,0.6177407782407136,608.7740778923035,2.2623488903045654,New experiment
