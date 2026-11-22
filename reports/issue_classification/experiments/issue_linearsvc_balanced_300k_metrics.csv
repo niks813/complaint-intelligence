@@ -1,0 +1,2 @@
+model,accuracy,macro_precision,macro_recall,macro_f1,weighted_precision,weighted_recall,weighted_f1,training_time_seconds,prediction_time_seconds,iterations,vocabulary_size,training_records,validation_records
+issue_linearsvc_balanced_300k,0.6091325180576415,0.3296410106672134,0.35341239391027873,0.33321283184856293,0.629125261454203,0.6091325180576415,0.6124630130927113,428.86135268211365,2.40919828414917,267,300000,261016,55932
