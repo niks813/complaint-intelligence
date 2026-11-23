@@ -1,0 +1,165 @@
+,precision,recall,f1-score,support
+Account information incorrect,0.5390625,0.028348397699260477,0.053864168618266976,2434.0
+Account opened as a result of fraud,0.0,0.0,0.0,86.0
+Account sold or transferred to another company,0.0,0.0,0.0,3.0
+Account status incorrect,0.16053632904511686,0.32863501483679525,0.21570298234936092,2696.0
+Add-on products and services,0.0,0.0,0.0,27.0
+Application denied,0.0,0.0,0.0,149.0
+Attempted to collect wrong amount,1.0,0.0010309278350515464,0.0020597322348094747,970.0
+Banking errors,0.0,0.0,0.0,263.0
+Billing dispute for services,0.0,0.0,0.0,148.0
+Billing problem,0.0,0.0,0.0,302.0
+Bounced checks or returned payments,0.0,0.0,0.0,21.0
+Called before 8am or after 9pm,0.0,0.0,0.0,50.0
+Can't close your account,0.0,0.0,0.0,244.0
+Can't get other flexible options for repaying your loan,0.0,0.0,0.0,183.0
+Can't stop withdrawals from your account,0.0,0.0,0.0,37.0
+Can't temporarily delay making payments,0.0,0.0,0.0,57.0
+Can't use card to make purchases,0.0,0.0,0.0,169.0
+Card company isn't resolving a dispute about a purchase or transfer,0.0,0.0,0.0,117.0
+Card opened as result of identity theft or fraud,0.0,0.0,0.0,203.0
+Card was charged for something you did not purchase with the card,0.0,0.0,0.0,450.0
+Cashing a check,0.0,0.0,0.0,52.0
+Changes in terms from what was offered or advertised,0.0,0.0,0.0,5.0
+Changes in terms mid-deal or after closing,0.0,0.0,0.0,26.0
+Charged for a purchase or transfer you did not make with the card,0.0,0.0,0.0,65.0
+Charged too much interest,0.0,0.0,0.0,182.0
+Collected or attempted to collect exempt funds,0.0,0.0,0.0,62.0
+Company closed your account,0.5,0.0035587188612099642,0.007067137809187279,562.0
+Confusing or misleading advertising,0.0,0.0,0.0,9.0
+Confusing or misleading advertising about the card,0.0,0.0,0.0,13.0
+Confusing or misleading advertising about the credit card,0.0,0.0,0.0,156.0
+Confusing or misleading advertising or marketing,0.0,0.0,0.0,23.0
+Confusing or missing disclosures,0.0,0.0,0.0,25.0
+Contacted you after you asked them to stop,0.0,0.0,0.0,54.0
+Contacted you instead of your attorney,0.0,0.0,0.0,6.0
+Contacted your employer,0.0,0.0,0.0,76.0
+Credit card company forcing arbitration,0.0,0.0,0.0,10.0
+Credit card company isn't resolving a dispute about a purchase on your statement,0.43673469387755104,0.3923006416131989,0.4133268952197006,1091.0
+Credit card company won't increase or decrease your credit limit,0.0,0.0,0.0,117.0
+Credit card company won't work with you while you're going through financial hardship,0.0,0.0,0.0,115.0
+Credit denial,0.0,0.0,0.0,24.0
+Credit inquiries on your report that you don't recognize,0.7857142857142857,0.051333333333333335,0.09637046307884856,1500.0
+Debt is not yours,0.24870466321243523,0.4019138755980861,0.30727023319615915,2508.0
+Debt was already discharged in bankruptcy and is no longer owed,0.0,0.0,0.0,223.0
+Debt was paid,0.8,0.0035398230088495575,0.007048458149779736,1130.0
+Debt was result of identity theft,1.0,0.08272058823529412,0.15280135823429541,1088.0
+Delay in processing application,0.0,0.0,0.0,39.0
+Denied loan,0.0,0.0,0.0,6.0
+Denied request to lower payments,0.0,0.0,0.0,111.0
+Deposits and withdrawals,0.6475409836065574,0.1253968253968254,0.21010638297872342,630.0
+Deposits or withdrawals,0.0,0.0,0.0,9.0
+Didn't receive advertised or promotional terms,0.5,0.004524886877828055,0.008968609865470852,221.0
+Didn't receive enough information to verify debt,0.78125,0.04065040650406504,0.07727975270479134,1230.0
+Didn't receive notice of right to dispute,0.0,0.0,0.0,701.0
+Didn't receive services that were advertised,0.0,0.0,0.0,46.0
+Didn't receive terms that were advertised,0.631578947368421,0.06153846153846154,0.11214953271028037,195.0
+Difficulty submitting a dispute or getting information about a dispute over the phone,1.0,0.03339517625231911,0.06463195691202872,539.0
+Don't agree with the fees charged,0.0,0.0,0.0,111.0
+Don't want a card provided by your employer or the government,0.0,0.0,0.0,25.0
+"Excess mileage, damage, or wear fees, or other problem after the lease is finished",0.0,0.0,0.0,40.0
+Fee problem,0.0,0.0,0.0,179.0
+Fees charged for closing account,0.0,0.0,0.0,34.0
+Filed for bankruptcy,0.0,0.0,0.0,4.0
+Fraudulent loan,0.0,0.0,0.0,84.0
+Frequent or repeated calls,0.6888888888888889,0.05081967213114754,0.09465648854961832,610.0
+Funds not handled or disbursed as instructed,0.0,0.0,0.0,254.0
+Funds not received from closed account,0.0,0.0,0.0,173.0
+High-pressure sales tactics,0.0,0.0,0.0,10.0
+"Impersonated attorney, law enforcement, or government official",0.0,0.0,0.0,144.0
+Indicated you were committing crime by not paying debt,0.0,0.0,0.0,60.0
+Information belongs to someone else,0.3872135942614388,0.8814204185161699,0.5380558378090676,6308.0
+Information is incorrect,0.0,0.0,0.0,46.0
+Information is missing that should be on the report,0.0,0.0,0.0,323.0
+Information that should be on the report is missing,0.0,0.0,0.0,10.0
+Investigation took more than 30 days,0.8571428571428571,0.04074702886247878,0.07779578606158834,1178.0
+Keep getting calls about your loan,0.0,0.0,0.0,44.0
+Late or other fees,0.0,0.0,0.0,12.0
+Lender trying to repossess or disable the vehicle,0.0,0.0,0.0,76.0
+Loan balance remaining after the vehicle is repossessed and sold,0.0,0.0,0.0,78.0
+Loan sold or transferred to another company,0.0,0.0,0.0,27.0
+Money was taken from your account on the wrong day or for the wrong amount,0.0,0.0,0.0,52.0
+Need information about your loan balance or loan terms,0.0,0.0,0.0,65.0
+Non-sufficient funds and associated fees,0.0,0.0,0.0,66.0
+Notification didn't disclose it was an attempt to collect a debt,0.0,0.0,0.0,77.0
+Old information reappears or never goes away,0.0,0.0,0.0,595.0
+Other problem,0.0,0.0,0.0,367.0
+Other problem getting your report or credit score,0.0,0.0,0.0,362.0
+Overcharged for a purchase or transfer you did make with the card,0.0,0.0,0.0,3.0
+Overcharged for something you did purchase with the card,0.0,0.0,0.0,43.0
+Overdraft charges,0.0,0.0,0.0,4.0
+Overdrafts and overdraft fees,0.0,0.0,0.0,164.0
+Personal information incorrect,0.7741935483870968,0.04293381037567084,0.08135593220338982,559.0
+Privacy issues,0.0,0.0,0.0,36.0
+Problem accessing account,0.3333333333333333,0.004629629629629629,0.0091324200913242,216.0
+Problem adding money,0.0,0.0,0.0,5.0
+Problem after you declared or threatened to declare bankruptcy,0.0,0.0,0.0,11.0
+Problem canceling credit monitoring or identify theft protection service,0.0,0.0,0.0,71.0
+Problem during payment process,0.0,0.0,0.0,421.0
+Problem extending the lease,0.0,0.0,0.0,6.0
+Problem getting a working replacement card,0.0,0.0,0.0,25.0
+Problem getting your free annual credit report,0.9411764705882353,0.06866952789699571,0.128,233.0
+Problem lowering your monthly payments,0.0,0.0,0.0,120.0
+Problem making or receiving payments,0.0,0.0,0.0,147.0
+Problem related to refinancing,0.0,0.0,0.0,20.0
+Problem using a debit or ATM card,0.0,0.0,0.0,368.0
+Problem using the card to withdraw money from an ATM,0.0,0.0,0.0,29.0
+Problem when attempting to purchase vehicle at the end of the lease,0.0,0.0,0.0,10.0
+Problem while selling or giving up the vehicle,0.0,0.0,0.0,32.0
+Problem with a check written from your prepaid card account,0.0,0.0,0.0,1.0
+Problem with a trade-in,0.0,0.0,0.0,4.0
+Problem with additional add-on products or services purchased with the loan,0.0,0.0,0.0,6.0
+Problem with additional products or services purchased with the loan,0.0,0.0,0.0,62.0
+Problem with balance transfer,0.0,0.0,0.0,48.0
+Problem with cash advances,0.0,0.0,0.0,7.0
+Problem with convenience check,0.0,0.0,0.0,3.0
+Problem with customer service,0.0,0.0,0.0,204.0
+Problem with direct deposit,0.0,0.0,0.0,20.0
+Problem with fees,0.0,0.0,0.0,472.0
+Problem with fees charged,0.0,0.0,0.0,90.0
+Problem with fees or penalties,0.0,0.0,0.0,3.0
+Problem with paying off the loan,0.0,0.0,0.0,79.0
+Problem with personal statement of dispute,0.0,0.0,0.0,373.0
+Problem with product or service terms changing,0.0,0.0,0.0,42.0
+Problem with renewal,0.0,0.0,0.0,2.0
+Problem with rewards from credit card,0.0,0.0,0.0,187.0
+Problem with signing the paperwork,0.0,0.0,0.0,8.0
+Problem with the interest rate,0.0,0.0,0.0,57.0
+Public record information inaccurate,0.8333333333333334,0.010183299389002037,0.02012072434607646,491.0
+Qualified for a better loan than the one offered,0.0,0.0,0.0,1.0
+Received bad information about your loan,0.7777777777777778,0.018134715025906734,0.035443037974683546,386.0
+Received unsolicited financial product or insurance offers after opting out,0.0,0.0,0.0,29.0
+Received unwanted marketing or advertising,0.0,0.0,0.0,21.0
+Report provided to employer without your written authorization,0.0,0.0,0.0,20.0
+Reporting company used your report improperly,0.0,0.0,0.0,593.0
+Seized or attempted to seize your property,0.0,0.0,0.0,100.0
+Sent card you never applied for,0.0,0.0,0.0,55.0
+Sued you in a state where you do not live or did not sign for the debt,0.0,0.0,0.0,23.0
+Sued you without properly notifying you of lawsuit,0.0,0.0,0.0,134.0
+Talked to a third-party about your debt,0.0,0.0,0.0,159.0
+Termination fees or other problem when ending the lease early,0.0,0.0,0.0,27.0
+Their investigation did not fix an error on your report,0.1675286294791282,0.784941583729987,0.2761245148032575,4622.0
+Threatened or suggested your credit would be damaged,0.0,0.0,0.0,540.0
+Threatened to arrest you or take you to jail if you do not pay,0.0,0.0,0.0,95.0
+Threatened to sue you for very old debt,0.0,0.0,0.0,245.0
+Threatened to turn you in to immigration or deport you,0.0,0.0,0.0,2.0
+Told you not to respond to a lawsuit they filed against you,0.0,0.0,0.0,27.0
+Transaction was not authorized,0.0,0.0,0.0,349.0
+Trouble closing card,0.0,0.0,0.0,44.0
+Trouble getting a working replacement card,0.0,0.0,0.0,25.0
+Trouble getting information about the card,0.0,0.0,0.0,35.0
+"Trouble getting, activating, or registering a card",0.0,0.0,0.0,53.0
+Trouble using the card to pay a bill,0.0,0.0,0.0,12.0
+Trouble using the card to send money to another person,0.0,0.0,0.0,2.0
+Trouble using the card to spend money in a store or online,0.0,0.0,0.0,69.0
+Trouble with how payments are being handled,0.0,0.0,0.0,374.0
+Unable to open an account,0.0,0.0,0.0,126.0
+Unable to receive car title or other problem after the loan is paid off,0.0,0.0,0.0,98.0
+Unexpected increase in interest rate,0.0,0.0,0.0,63.0
+"Used obscene, profane, or other abusive language",0.0,0.0,0.0,139.0
+Was not notified of investigation status or results,0.8505747126436781,0.15761448349307774,0.265947888589398,939.0
+You never received your bill or did not know a payment was due,0.0,0.0,0.0,138.0
+"You told them to stop contacting you, but they keep trying",0.0,0.0,0.0,361.0
+accuracy,0.2569110830172777,0.2569110830172777,0.2569110830172777,0.2569110830172777
+macro avg,0.09715705309726791,0.02247814438907232,0.020219132263913704,47460.0
+weighted avg,0.3431768773428187,0.2569110830172777,0.16256444438616313,47460.0
