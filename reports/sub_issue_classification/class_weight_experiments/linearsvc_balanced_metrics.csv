@@ -1,0 +1,2 @@
+model,class_weight,C,accuracy,macro_precision,macro_recall,macro_f1,weighted_precision,weighted_recall,weighted_f1,training_time_seconds,prediction_time_seconds,train_transform_time_seconds,validation_transform_time_seconds,iterations,train_samples,validation_samples,classes
+LinearSVC,balanced,1.0,0.5138643067846608,0.2841194929745554,0.3207687849629517,0.2933835532588022,0.5450294608011855,0.5138643067846608,0.5174557893539349,842.4977602958679,2.8314855098724365,69.33842492103577,14.572753429412842,322,221478,47460,161
