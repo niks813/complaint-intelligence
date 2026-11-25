@@ -1,0 +1,26 @@
+actual_sub_issue,predicted_sub_issue,error_count
+Their investigation did not fix an error on your report,Information belongs to someone else,367
+Account information incorrect,Account status incorrect,301
+Account information incorrect,Their investigation did not fix an error on your report,248
+Debt was result of identity theft,Information belongs to someone else,244
+Account status incorrect,Account information incorrect,239
+Didn't receive enough information to verify debt,Debt is not yours,235
+Account status incorrect,Their investigation did not fix an error on your report,234
+Their investigation did not fix an error on your report,Account status incorrect,217
+Information belongs to someone else,Their investigation did not fix an error on your report,216
+Debt is not yours,Information belongs to someone else,178
+Debt was result of identity theft,Debt is not yours,175
+Debt is not yours,Didn't receive enough information to verify debt,175
+Information belongs to someone else,Debt is not yours,173
+Attempted to collect wrong amount,Debt is not yours,165
+Information belongs to someone else,Credit inquiries on your report that you don't recognize,163
+Card was charged for something you did not purchase with the card,Credit card company isn't resolving a dispute about a purchase on your statement,159
+Debt was paid,Debt is not yours,155
+Their investigation did not fix an error on your report,Account information incorrect,148
+Account information incorrect,Information belongs to someone else,132
+Investigation took more than 30 days,Information belongs to someone else,129
+Credit card company isn't resolving a dispute about a purchase on your statement,Card was charged for something you did not purchase with the card,122
+Investigation took more than 30 days,Their investigation did not fix an error on your report,121
+Attempted to collect wrong amount,Debt was paid,114
+Credit inquiries on your report that you don't recognize,Information belongs to someone else,112
+Reporting company used your report improperly,Credit inquiries on your report that you don't recognize,112
