@@ -1,9 +1,26 @@
+# Virtual environment
 .venv/
+
+# Python cache
 __pycache__/
 *.py[cod]
+.pytest_cache/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Environment variables and secrets
 .env
+
+# Datasets and trained models
 data/
 models/
 *.joblib
 *.pkl
+
+# Prediction outputs - do not commit
+reports/issue_classification/experiments/issue_linearsvc_150k_predictions.csv
+reports/issue_classification/experiments/issue_linearsvc_300k_predictions.csv
+reports/issue_classification/experiments/issue_linearsvc_balanced_150k_predictions.csv
+reports/issue_classification/experiments/issue_linearsvc_balanced_300k_predictions.csv
+reports/issue_classification/experiments/issue_sgd_hinge_150k_predictions.csv
