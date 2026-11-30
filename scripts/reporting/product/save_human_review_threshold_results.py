@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 OUTPUT_PATH = PROJECT_ROOT / "reports" / "product_classification" / "human_review" / "linearsvc_human_review_thresholds.csv"
 

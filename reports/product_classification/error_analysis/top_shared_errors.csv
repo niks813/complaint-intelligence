@@ -1,0 +1,207 @@
+Actual Product,Baseline Prediction,Weighted Prediction,Count
+"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,Debt collection,1050
+Debt collection,"Credit reporting, credit repair services, or other personal consumer reports","Credit reporting, credit repair services, or other personal consumer reports",718
+"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,Credit card or prepaid card,431
+Credit card or prepaid card,Checking or savings account,Checking or savings account,234
+"Credit reporting, credit repair services, or other personal consumer reports",Mortgage,Mortgage,220
+Credit card or prepaid card,"Credit reporting, credit repair services, or other personal consumer reports","Credit reporting, credit repair services, or other personal consumer reports",203
+"Money transfer, virtual currency, or money service",Checking or savings account,Checking or savings account,200
+Debt collection,Credit card or prepaid card,Credit card or prepaid card,191
+Checking or savings account,Credit card or prepaid card,Credit card or prepaid card,183
+Checking or savings account,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",175
+"Credit reporting, credit repair services, or other personal consumer reports",Vehicle loan or lease,Vehicle loan or lease,144
+Credit card or prepaid card,Debt collection,Debt collection,126
+Debt collection,Mortgage,Mortgage,110
+"Credit reporting, credit repair services, or other personal consumer reports",Student loan,Student loan,87
+"Payday loan, title loan, or personal loan",Debt collection,Debt collection,85
+Mortgage,"Credit reporting, credit repair services, or other personal consumer reports","Credit reporting, credit repair services, or other personal consumer reports",79
+Vehicle loan or lease,"Credit reporting, credit repair services, or other personal consumer reports","Credit reporting, credit repair services, or other personal consumer reports",75
+Debt collection,Student loan,Student loan,65
+"Credit reporting, credit repair services, or other personal consumer reports",Checking or savings account,Checking or savings account,64
+Credit card or prepaid card,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",61
+Student loan,Debt collection,Debt collection,55
+Debt collection,Vehicle loan or lease,Vehicle loan or lease,54
+"Money transfer, virtual currency, or money service",Credit card or prepaid card,Credit card or prepaid card,53
+Debt collection,Checking or savings account,Checking or savings account,48
+"Payday loan, title loan, or personal loan",Credit card or prepaid card,Credit card or prepaid card,47
+Debt collection,"Credit reporting, credit repair services, or other personal consumer reports",Vehicle loan or lease,43
+Debt collection,"Payday loan, title loan, or personal loan","Payday loan, title loan, or personal loan",43
+"Payday loan, title loan, or personal loan",Vehicle loan or lease,Vehicle loan or lease,41
+Debt collection,"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,41
+Mortgage,Debt collection,Debt collection,41
+Vehicle loan or lease,Debt collection,Debt collection,40
+Student loan,"Credit reporting, credit repair services, or other personal consumer reports","Credit reporting, credit repair services, or other personal consumer reports",39
+"Payday loan, title loan, or personal loan","Credit reporting, credit repair services, or other personal consumer reports","Credit reporting, credit repair services, or other personal consumer reports",39
+"Credit reporting, credit repair services, or other personal consumer reports","Payday loan, title loan, or personal loan","Payday loan, title loan, or personal loan",37
+Checking or savings account,"Credit reporting, credit repair services, or other personal consumer reports","Credit reporting, credit repair services, or other personal consumer reports",29
+"Payday loan, title loan, or personal loan",Mortgage,Mortgage,28
+"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,"Payday loan, title loan, or personal loan",28
+Mortgage,Checking or savings account,Checking or savings account,26
+"Payday loan, title loan, or personal loan",Checking or savings account,Checking or savings account,26
+Debt collection,"Credit reporting, credit repair services, or other personal consumer reports","Payday loan, title loan, or personal loan",26
+Credit card or prepaid card,"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,23
+Vehicle loan or lease,"Payday loan, title loan, or personal loan","Payday loan, title loan, or personal loan",22
+Credit card or prepaid card,"Credit reporting, credit repair services, or other personal consumer reports",Checking or savings account,22
+Credit card or prepaid card,"Credit reporting, credit repair services, or other personal consumer reports",Vehicle loan or lease,20
+Debt collection,"Credit reporting, credit repair services, or other personal consumer reports",Student loan,20
+Vehicle loan or lease,Credit card or prepaid card,Credit card or prepaid card,19
+"Money transfer, virtual currency, or money service",Debt collection,Debt collection,19
+"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,Vehicle loan or lease,17
+Credit card or prepaid card,"Credit reporting, credit repair services, or other personal consumer reports","Payday loan, title loan, or personal loan",17
+Checking or savings account,Mortgage,Mortgage,16
+Mortgage,Credit card or prepaid card,Credit card or prepaid card,16
+Checking or savings account,Credit card or prepaid card,"Money transfer, virtual currency, or money service",16
+"Payday loan, title loan, or personal loan","Credit reporting, credit repair services, or other personal consumer reports",Vehicle loan or lease,16
+Student loan,"Payday loan, title loan, or personal loan","Payday loan, title loan, or personal loan",16
+Debt collection,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",15
+Vehicle loan or lease,Checking or savings account,Checking or savings account,15
+"Payday loan, title loan, or personal loan","Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",15
+Checking or savings account,Debt collection,Debt collection,14
+Vehicle loan or lease,"Credit reporting, credit repair services, or other personal consumer reports","Payday loan, title loan, or personal loan",14
+Credit card or prepaid card,Mortgage,Mortgage,13
+Debt collection,"Credit reporting, credit repair services, or other personal consumer reports",Checking or savings account,12
+"Money transfer, virtual currency, or money service",Mortgage,Mortgage,12
+Vehicle loan or lease,Mortgage,Mortgage,12
+Student loan,Debt collection,"Payday loan, title loan, or personal loan",11
+Student loan,Credit card or prepaid card,Credit card or prepaid card,10
+Mortgage,"Payday loan, title loan, or personal loan","Payday loan, title loan, or personal loan",10
+Vehicle loan or lease,"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,9
+Student loan,Mortgage,Mortgage,9
+"Money transfer, virtual currency, or money service","Credit reporting, credit repair services, or other personal consumer reports","Credit reporting, credit repair services, or other personal consumer reports",9
+"Payday loan, title loan, or personal loan",Student loan,Student loan,9
+"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,Checking or savings account,9
+"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,Credit card or prepaid card,9
+Debt collection,"Credit reporting, credit repair services, or other personal consumer reports",Mortgage,9
+Credit card or prepaid card,Checking or savings account,"Money transfer, virtual currency, or money service",8
+Checking or savings account,"Payday loan, title loan, or personal loan","Payday loan, title loan, or personal loan",8
+Credit card or prepaid card,Debt collection,"Payday loan, title loan, or personal loan",8
+Checking or savings account,Debt collection,"Money transfer, virtual currency, or money service",8
+Checking or savings account,"Credit reporting, credit repair services, or other personal consumer reports","Money transfer, virtual currency, or money service",8
+Mortgage,"Credit reporting, credit repair services, or other personal consumer reports",Vehicle loan or lease,8
+Vehicle loan or lease,"Credit reporting, credit repair services, or other personal consumer reports",Student loan,8
+Mortgage,"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,8
+Mortgage,"Credit reporting, credit repair services, or other personal consumer reports",Student loan,7
+"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,"Payday loan, title loan, or personal loan",7
+"Money transfer, virtual currency, or money service",Student loan,Student loan,7
+Checking or savings account,"Credit reporting, credit repair services, or other personal consumer reports","Payday loan, title loan, or personal loan",7
+Credit card or prepaid card,"Credit reporting, credit repair services, or other personal consumer reports","Money transfer, virtual currency, or money service",7
+Credit card or prepaid card,Vehicle loan or lease,Vehicle loan or lease,6
+Checking or savings account,"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,6
+Vehicle loan or lease,Debt collection,"Payday loan, title loan, or personal loan",6
+"Money transfer, virtual currency, or money service","Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,6
+Mortgage,Vehicle loan or lease,Vehicle loan or lease,6
+Debt collection,Credit card or prepaid card,"Payday loan, title loan, or personal loan",6
+Credit card or prepaid card,Debt collection,"Money transfer, virtual currency, or money service",6
+"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,Vehicle loan or lease,6
+"Money transfer, virtual currency, or money service","Payday loan, title loan, or personal loan","Payday loan, title loan, or personal loan",6
+"Money transfer, virtual currency, or money service",Debt collection,"Payday loan, title loan, or personal loan",6
+"Payday loan, title loan, or personal loan",Debt collection,Vehicle loan or lease,6
+Student loan,"Credit reporting, credit repair services, or other personal consumer reports",Vehicle loan or lease,5
+Checking or savings account,Vehicle loan or lease,Vehicle loan or lease,5
+Vehicle loan or lease,"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,5
+Vehicle loan or lease,Mortgage,"Payday loan, title loan, or personal loan",5
+Student loan,"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,5
+Mortgage,"Credit reporting, credit repair services, or other personal consumer reports","Payday loan, title loan, or personal loan",5
+Mortgage,Student loan,Student loan,5
+Mortgage,"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,5
+"Payday loan, title loan, or personal loan","Credit reporting, credit repair services, or other personal consumer reports",Debt collection,5
+"Payday loan, title loan, or personal loan",Mortgage,Vehicle loan or lease,5
+"Payday loan, title loan, or personal loan",Checking or savings account,"Money transfer, virtual currency, or money service",5
+Student loan,"Credit reporting, credit repair services, or other personal consumer reports","Payday loan, title loan, or personal loan",5
+"Money transfer, virtual currency, or money service",Credit card or prepaid card,Checking or savings account,5
+"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,Student loan,5
+"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,"Money transfer, virtual currency, or money service",5
+Credit card or prepaid card,"Credit reporting, credit repair services, or other personal consumer reports",Mortgage,5
+Checking or savings account,Debt collection,Credit card or prepaid card,4
+Mortgage,Debt collection,"Payday loan, title loan, or personal loan",4
+Vehicle loan or lease,Credit card or prepaid card,"Payday loan, title loan, or personal loan",4
+"Payday loan, title loan, or personal loan","Credit reporting, credit repair services, or other personal consumer reports","Money transfer, virtual currency, or money service",4
+"Payday loan, title loan, or personal loan",Credit card or prepaid card,Vehicle loan or lease,4
+"Money transfer, virtual currency, or money service","Credit reporting, credit repair services, or other personal consumer reports",Checking or savings account,4
+Mortgage,"Credit reporting, credit repair services, or other personal consumer reports",Checking or savings account,4
+Mortgage,Credit card or prepaid card,Vehicle loan or lease,4
+"Money transfer, virtual currency, or money service","Credit reporting, credit repair services, or other personal consumer reports",Debt collection,4
+Debt collection,Mortgage,"Payday loan, title loan, or personal loan",4
+Credit card or prepaid card,"Credit reporting, credit repair services, or other personal consumer reports",Student loan,4
+"Credit reporting, credit repair services, or other personal consumer reports","Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",4
+Checking or savings account,"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,4
+Mortgage,Debt collection,Vehicle loan or lease,3
+Mortgage,"Credit reporting, credit repair services, or other personal consumer reports","Money transfer, virtual currency, or money service",3
+Mortgage,Credit card or prepaid card,Checking or savings account,3
+"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,Mortgage,3
+Checking or savings account,Credit card or prepaid card,"Payday loan, title loan, or personal loan",3
+"Payday loan, title loan, or personal loan",Debt collection,Student loan,3
+"Money transfer, virtual currency, or money service","Credit reporting, credit repair services, or other personal consumer reports","Payday loan, title loan, or personal loan",3
+Mortgage,Credit card or prepaid card,"Payday loan, title loan, or personal loan",3
+Debt collection,Credit card or prepaid card,"Money transfer, virtual currency, or money service",3
+Credit card or prepaid card,"Payday loan, title loan, or personal loan","Payday loan, title loan, or personal loan",3
+"Credit reporting, credit repair services, or other personal consumer reports",Debt collection,Checking or savings account,3
+Credit card or prepaid card,Checking or savings account,"Payday loan, title loan, or personal loan",2
+Checking or savings account,Mortgage,Vehicle loan or lease,2
+Checking or savings account,Debt collection,"Payday loan, title loan, or personal loan",2
+Debt collection,Checking or savings account,"Payday loan, title loan, or personal loan",2
+Debt collection,Credit card or prepaid card,Checking or savings account,2
+Credit card or prepaid card,Mortgage,"Money transfer, virtual currency, or money service",2
+Credit card or prepaid card,Mortgage,Checking or savings account,2
+Credit card or prepaid card,Student loan,Student loan,2
+Debt collection,Credit card or prepaid card,Vehicle loan or lease,2
+Debt collection,Mortgage,Student loan,2
+Vehicle loan or lease,Mortgage,Student loan,2
+Student loan,Mortgage,Vehicle loan or lease,2
+Student loan,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",2
+Vehicle loan or lease,Student loan,Student loan,2
+Vehicle loan or lease,Checking or savings account,"Money transfer, virtual currency, or money service",2
+"Payday loan, title loan, or personal loan","Credit reporting, credit repair services, or other personal consumer reports",Student loan,2
+"Payday loan, title loan, or personal loan",Credit card or prepaid card,Student loan,2
+"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,"Money transfer, virtual currency, or money service",2
+"Credit reporting, credit repair services, or other personal consumer reports",Mortgage,Checking or savings account,2
+Debt collection,Checking or savings account,"Money transfer, virtual currency, or money service",2
+Credit card or prepaid card,Debt collection,Checking or savings account,2
+Student loan,Checking or savings account,"Payday loan, title loan, or personal loan",2
+Student loan,Checking or savings account,Checking or savings account,2
+Student loan,Credit card or prepaid card,Vehicle loan or lease,2
+Student loan,"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,2
+Debt collection,Checking or savings account,Student loan,1
+"Credit reporting, credit repair services, or other personal consumer reports",Mortgage,Vehicle loan or lease,1
+"Credit reporting, credit repair services, or other personal consumer reports",Mortgage,Student loan,1
+"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,Mortgage,1
+Checking or savings account,Mortgage,"Payday loan, title loan, or personal loan",1
+Checking or savings account,Mortgage,"Money transfer, virtual currency, or money service",1
+Checking or savings account,Credit card or prepaid card,Vehicle loan or lease,1
+Checking or savings account,"Credit reporting, credit repair services, or other personal consumer reports",Vehicle loan or lease,1
+"Credit reporting, credit repair services, or other personal consumer reports",Checking or savings account,"Money transfer, virtual currency, or money service",1
+"Credit reporting, credit repair services, or other personal consumer reports",Credit card or prepaid card,Student loan,1
+Checking or savings account,Student loan,Student loan,1
+Credit card or prepaid card,Debt collection,Vehicle loan or lease,1
+Mortgage,Student loan,Vehicle loan or lease,1
+Mortgage,Student loan,"Payday loan, title loan, or personal loan",1
+Mortgage,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",1
+Mortgage,Debt collection,Student loan,1
+Mortgage,Debt collection,"Money transfer, virtual currency, or money service",1
+Mortgage,Debt collection,Credit card or prepaid card,1
+"Money transfer, virtual currency, or money service",Mortgage,Checking or savings account,1
+Mortgage,Credit card or prepaid card,Student loan,1
+"Money transfer, virtual currency, or money service",Debt collection,Student loan,1
+Debt collection,Mortgage,Vehicle loan or lease,1
+Debt collection,Credit card or prepaid card,Student loan,1
+Debt collection,"Credit reporting, credit repair services, or other personal consumer reports","Money transfer, virtual currency, or money service",1
+"Money transfer, virtual currency, or money service",Credit card or prepaid card,Student loan,1
+"Money transfer, virtual currency, or money service",Credit card or prepaid card,"Payday loan, title loan, or personal loan",1
+Debt collection,"Payday loan, title loan, or personal loan",Vehicle loan or lease,1
+"Money transfer, virtual currency, or money service",Debt collection,Credit card or prepaid card,1
+Student loan,Credit card or prepaid card,"Money transfer, virtual currency, or money service",1
+Student loan,Credit card or prepaid card,"Payday loan, title loan, or personal loan",1
+"Payday loan, title loan, or personal loan",Debt collection,"Money transfer, virtual currency, or money service",1
+"Payday loan, title loan, or personal loan",Mortgage,"Money transfer, virtual currency, or money service",1
+"Payday loan, title loan, or personal loan",Credit card or prepaid card,"Money transfer, virtual currency, or money service",1
+"Payday loan, title loan, or personal loan","Credit reporting, credit repair services, or other personal consumer reports",Mortgage,1
+"Payday loan, title loan, or personal loan",Debt collection,Checking or savings account,1
+"Payday loan, title loan, or personal loan",Debt collection,Credit card or prepaid card,1
+"Payday loan, title loan, or personal loan",Checking or savings account,Vehicle loan or lease,1
+"Payday loan, title loan, or personal loan",Credit card or prepaid card,Checking or savings account,1
+Student loan,Vehicle loan or lease,Vehicle loan or lease,1
+Student loan,Debt collection,"Money transfer, virtual currency, or money service",1
+Student loan,"Credit reporting, credit repair services, or other personal consumer reports",Mortgage,1
+Student loan,Debt collection,Vehicle loan or lease,1
+Student loan,Debt collection,Checking or savings account,1
+Vehicle loan or lease,"Credit reporting, credit repair services, or other personal consumer reports",Mortgage,1

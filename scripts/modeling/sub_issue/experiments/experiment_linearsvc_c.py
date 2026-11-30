@@ -12,6 +12,7 @@ from sklearn.metrics import (
 )
 
 from sklearn.svm import LinearSVC
+from sklearn.pipeline import Pipeline
 from sklearn.exceptions import ConvergenceWarning
 
 
@@ -110,6 +111,9 @@ def main():
 
     baseline_pipeline = joblib.load(BASELINE_MODEL_PATH)
 
+    if not isinstance(baseline_pipeline, Pipeline):
+        raise TypeError("Baseline artifact is not an sklearn Pipeline.")
+
     if "tfidf" not in baseline_pipeline.named_steps:
         raise ValueError("Baseline pipeline does not contain a TF-IDF step.")
 
@@ -118,6 +122,9 @@ def main():
 
     vectorizer = baseline_pipeline.named_steps["tfidf"]
     baseline_classifier = baseline_pipeline.named_steps["classifier"]
+
+    if not isinstance(baseline_classifier, LinearSVC):
+        raise TypeError("Baseline classifier is not a LinearSVC.")
 
     labels = baseline_classifier.classes_
 
@@ -203,10 +210,6 @@ def main():
             "iterations": int(model.n_iter_),
             "model": "New experiment",
         })
-
-        report = classification_report(y_val, predictions, labels=labels, output_dict=True, zero_division=0)
-
-        pd.DataFrame(report).transpose().to_csv(REPORT_DIR / f"linearsvc_c{c_value}_classification_report.csv")
 
     results_df = pd.DataFrame(results)
 

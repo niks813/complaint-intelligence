@@ -10,7 +10,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
-    confusion_matrix,
     f1_score,
     precision_score,
     recall_score,
@@ -229,6 +228,7 @@ for model_name, classifier in models.items():
         "validation_transform_time_sec": validation_transform_time,
         "training_time_sec": training_time,
         "prediction_time_sec": prediction_time,
+        "iterations": getattr(classifier, "n_iter_", None),
     }
 
     all_results.append(metrics)
@@ -253,25 +253,14 @@ for model_name, classifier in models.items():
 
     # Save classification report
 
-    report = classification_report(y_val, y_pred, labels=labels, output_dict=True, zero_division=0)
+    if model_name == "LinearSVC":
+        report = classification_report(y_val, y_pred, labels=labels, output_dict=True, zero_division=0)
 
-    report_df = pd.DataFrame(report).transpose()
+        report_df = pd.DataFrame(report).transpose()
 
-    report_path = REPORT_DIR / f"sub_issue_{model_name.lower()}_classification_report.csv"
+        report_path = REPORT_DIR / f"sub_issue_linearsvc_classification_report.csv"
 
-    report_df.to_csv(report_path)
-
-    # Save confusion matrix
-
-    cm = confusion_matrix(y_val, y_pred, labels=labels)
-
-    cm_df = pd.DataFrame(cm, index=labels, columns=labels)
-
-    cm_path = REPORT_DIR / f"sub_issue_{model_name.lower()}_confusion_matrix.csv"
-
-    cm_df.to_csv(cm_path)
-
-    print("Classification report and confusion matrix saved.")
+        report_df.to_csv(report_path)
 
 
 # Save combined comparison

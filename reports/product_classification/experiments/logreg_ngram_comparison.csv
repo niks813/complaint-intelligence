@@ -1,0 +1,5 @@
+Model,N-gram Range,min_df,C,Class Weight,Accuracy,Macro-F1,Weighted-F1
+Unigrams Logistic Regression,"(1, 1)",2,1,None,0.8456068889127095,0.7858696072552913,0.8441173122741044
+Unigrams Weighted Logistic Regression,"(1, 1)",2,1,balanced,0.8116268267409869,0.7530036552339072,0.8173961646648558
+Bigrams Logistic Regression,"(1, 2)",2,1,None,0.8546110694250902,0.7896401174973778,0.8524953605919143
+Trigrams Logistic Regression,"(1, 3)",2,20,None,0.8635259227498482,0.8004056385431044,0.8620928166448212

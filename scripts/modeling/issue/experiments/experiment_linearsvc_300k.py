@@ -11,9 +11,7 @@ from sklearn.svm import LinearSVC
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import (
     accuracy_score,
-    precision_recall_fscore_support,
-    classification_report,
-    confusion_matrix,
+    precision_recall_fscore_support
 )
 
 from sklearn.exceptions import ConvergenceWarning
@@ -176,8 +174,6 @@ classifier = LinearSVC(
 
 print("\nTraining LinearSVC...", flush=True)
 
-print("\nTraining LinearSVC...", flush=True)
-
 with warnings.catch_warnings(record=True) as caught_warnings:
     warnings.simplefilter("always", ConvergenceWarning)
 
@@ -257,48 +253,6 @@ print(f"Weighted Recall:    {weighted_recall:.4f}")
 print(f"Weighted F1:        {weighted_f1:.4f}")
 
 
-# CLASSIFICATION REPORT
-
-report = classification_report(y_val, y_pred, labels=labels, output_dict=True, zero_division=0)
-
-report_df = pd.DataFrame(report).transpose()
-
-report_path = REPORT_DIR / f"{MODEL_NAME}_report.csv"
-
-report_df.to_csv(report_path)
-
-print(f"\nClassification report saved: {report_path}", flush=True)
-
-
-# CONFUSION MATRIX
-
-cm = confusion_matrix(y_val, y_pred, labels=labels)
-
-cm_df = pd.DataFrame(cm, index=labels, columns=labels)
-
-cm_path = REPORT_DIR / f"{MODEL_NAME}_confusion_matrix.csv"
-
-cm_df.to_csv(cm_path)
-
-print(f"Confusion matrix saved: {cm_path}", flush=True)
-
-
-# SAVE VALIDATION PREDICTIONS
-
-predictions_df = pd.DataFrame({
-    "validation_row_index": val_df.index,
-    "actual_issue": y_val.to_numpy(),
-    "predicted_issue": y_pred,
-    "is_correct": y_val.to_numpy() == y_pred,
-})
-
-predictions_path = REPORT_DIR / f"{MODEL_NAME}_predictions.csv"
-
-predictions_df.to_csv(predictions_path, index=False)
-
-print(f"Predictions saved: {predictions_path}", flush=True)
-
-
 # SAVE EXPERIMENT METRICS
 
 metrics_df = pd.DataFrame([{
@@ -338,9 +292,4 @@ print(f"Experiment metrics saved: {metrics_path}", flush=True)
 print("\n" + "=" * 65)
 print("300K LINEARSVC EXPERIMENT COMPLETED")
 print("=" * 65)
-
-print(f"Model: {model_path}")
-print(f"Report: {report_path}")
-print(f"Confusion matrix: {cm_path}")
-print(f"Predictions: {predictions_path}")
 print(f"Metrics: {metrics_path}")

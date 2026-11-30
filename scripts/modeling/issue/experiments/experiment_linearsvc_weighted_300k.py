@@ -7,8 +7,6 @@ import pandas as pd
 
 from sklearn.metrics import (
     accuracy_score,
-    classification_report,
-    confusion_matrix,
     f1_score,
     precision_score,
     recall_score,
@@ -118,6 +116,12 @@ print(f"Issue categories: {len(labels)}")
 print("\nLoading existing 300k LinearSVC pipeline...", flush=True)
 
 original_pipeline = joblib.load(ORIGINAL_MODEL_PATH)
+
+if not isinstance(original_pipeline, Pipeline):
+    raise TypeError("The original model is not a scikit-learn Pipeline.")
+
+if "tfidf" not in original_pipeline.named_steps:
+    raise ValueError("The original pipeline has no TF-IDF step.")
 
 vectorizer = original_pipeline.named_steps["tfidf"]
 
@@ -242,48 +246,6 @@ print(f"Macro F1:           {macro_f1:.4f}")
 print(f"Weighted Precision: {weighted_precision:.4f}")
 print(f"Weighted Recall:    {weighted_recall:.4f}")
 print(f"Weighted F1:        {weighted_f1:.4f}")
-
-
-# SAVE CLASSIFICATION REPORT
-
-report = classification_report(y_val, y_pred, labels=labels, output_dict=True, zero_division=0)
-
-report_df = pd.DataFrame(report).transpose()
-
-report_path = REPORT_DIR / f"{MODEL_NAME}_report.csv"
-
-report_df.to_csv(report_path)
-
-print(f"\nClassification report saved: {report_path}")
-
-
-# SAVE CONFUSION MATRIX
-
-cm = confusion_matrix(y_val, y_pred, labels=labels)
-
-cm_df = pd.DataFrame(cm, index=labels, columns=labels)
-
-cm_path = REPORT_DIR / f"{MODEL_NAME}_confusion_matrix.csv"
-
-cm_df.to_csv(cm_path)
-
-print(f"Confusion matrix saved: {cm_path}")
-
-
-# SAVE VALIDATION PREDICTIONS
-
-predictions_df = pd.DataFrame(
-    {
-        "actual": y_val.to_numpy(),
-        "predicted": y_pred,
-    }
-)
-
-predictions_path = REPORT_DIR / f"{MODEL_NAME}_predictions.csv"
-
-predictions_df.to_csv(predictions_path, index=False)
-
-print(f"Predictions saved: {predictions_path}")
 
 
 # SAVE METRICS

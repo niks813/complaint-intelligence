@@ -18,6 +18,12 @@ def main():
 
     print("Loading final classification report...")
 
+    if not CLASS_REPORT_PATH.is_file():
+        raise FileNotFoundError(f"Classification report not found: {CLASS_REPORT_PATH}")
+
+    if not CONFUSION_MATRIX_PATH.is_file():
+        raise FileNotFoundError(f"Confusion matrix not found: {CONFUSION_MATRIX_PATH}")
+
     report = pd.read_csv(CLASS_REPORT_PATH, index_col=0)
 
     required_columns = {"precision", "recall", "f1-score", "support"}
@@ -44,30 +50,6 @@ def main():
     print(f"Good (0.50 <= F1 < 0.70): {((class_report['f1-score'] >= 0.50) & (class_report['f1-score'] < 0.70)).sum()}")
     print(f"Moderate (0.30 <= F1 < 0.50): {((class_report['f1-score'] >= 0.30) & (class_report['f1-score'] < 0.50)).sum()}")
     print(f"Poor (F1 < 0.30): {(class_report['f1-score'] < 0.30).sum()}")
-
-    # Best-performing classes
-
-    best_classes = class_report.sort_values(by="f1-score", ascending=False).head(15)
-
-    print("\n" + "=" * 65)
-    print("TOP 15 BEST-PERFORMING SUB-ISSUE CLASSES")
-    print("=" * 65)
-
-    print(best_classes.to_string())
-
-    best_classes.to_csv(OUTPUT_DIR / "top_15_best_classes.csv")
-
-    # Worst-performing classes
-
-    worst_classes = class_report.sort_values(by="f1-score", ascending=True).head(20)
-
-    print("\n" + "=" * 65)
-    print("TOP 20 WORST-PERFORMING SUB-ISSUE CLASSES")
-    print("=" * 65)
-
-    print(worst_classes.to_string())
-
-    worst_classes.to_csv(OUTPUT_DIR / "top_20_worst_classes.csv")
 
     # Low-recall classes
 

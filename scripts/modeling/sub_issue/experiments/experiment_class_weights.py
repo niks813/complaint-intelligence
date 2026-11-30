@@ -13,7 +13,6 @@ from sklearn.metrics import (
     recall_score,
     f1_score,
     classification_report,
-    confusion_matrix,
 )
 
 from sklearn.exceptions import ConvergenceWarning
@@ -120,10 +119,12 @@ if not isinstance(vectorizer, TfidfVectorizer):
 if not hasattr(vectorizer, "vocabulary_"):
     raise ValueError("The baseline TF-IDF vectorizer is not fitted.")
 
-baseline_classes = set(baseline_pipeline.named_steps["classifier"].classes_)
+baseline_classifier = baseline_pipeline.named_steps["classifier"]
 
-if baseline_classes != set(y_train.unique()):
-    raise ValueError("Baseline model classes do not match training labels.")
+if not isinstance(baseline_classifier, LinearSVC):
+    raise TypeError("The baseline classifier is not a LinearSVC.")
+
+baseline_classes = set(baseline_classifier.classes_)
 
 print("Fitted TF-IDF vectorizer loaded.", flush=True)
 
@@ -252,17 +253,6 @@ report_path = REPORT_DIR / "linearsvc_balanced_classification_report.csv"
 report_df.to_csv(report_path)
 
 
-# Save confusion matrix
-
-cm = confusion_matrix(y_val, y_pred, labels=labels)
-
-cm_df = pd.DataFrame(cm, index=labels, columns=labels)
-
-cm_path = REPORT_DIR / "linearsvc_balanced_confusion_matrix.csv"
-
-cm_df.to_csv(cm_path)
-
-
 # Save overall metrics
 
 metrics = {
@@ -317,5 +307,4 @@ print("=" * 60)
 
 print(f"Model: {model_path}")
 print(f"Classification report: {report_path}")
-print(f"Confusion matrix: {cm_path}")
 print(f"Metrics: {metrics_path}")

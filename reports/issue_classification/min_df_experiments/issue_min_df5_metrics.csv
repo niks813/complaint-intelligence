@@ -1,2 +1,0 @@
-experiment,min_df,max_features,C,vocabulary_size,accuracy,macro_precision,macro_recall,macro_f1,weighted_precision,weighted_recall,weighted_f1,vectorization_time_sec,validation_transform_time_sec,training_time_sec,prediction_time_sec,iterations
-min_df5,5,300000,0.5,300000,0.6438174926696704,0.460031745047307,0.30543967639866015,0.32891928703963,0.6324794101975035,0.6438174926696704,0.6282603630976398,147.4317500591278,18.520307779312134,372.55604004859924,4.091772556304932,31

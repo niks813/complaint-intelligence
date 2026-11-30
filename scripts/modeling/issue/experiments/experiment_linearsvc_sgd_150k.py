@@ -11,9 +11,7 @@ from sklearn.svm import LinearSVC
 from sklearn.linear_model import SGDClassifier
 from sklearn.metrics import (
     accuracy_score,
-    f1_score,
-    classification_report,
-    confusion_matrix,
+    f1_score
 )
 
 from sklearn.pipeline import Pipeline
@@ -52,7 +50,6 @@ def save_experiment_results(
     y_pred,
     training_time,
     prediction_time,
-    experiment_id,
     labels,
 ):
 
@@ -65,38 +62,8 @@ def save_experiment_results(
 
     weighted_f1 = f1_score(y_val, y_pred, average="weighted", zero_division=0)
 
-    # Classification report
-    report = classification_report(y_val, y_pred, output_dict=True, zero_division=0)
-
-    report_df = pd.DataFrame(report).transpose()
-
-    report_path = REPORT_DIR / f"{model_name}_150k_report.csv"
-
-    report_df.to_csv(report_path)
-
-    # Confusion matrix
-    cm = confusion_matrix(y_val, y_pred, labels=labels)
-
-    cm_df = pd.DataFrame(cm, index=labels, columns=labels)
-
-    cm_path = REPORT_DIR / f"{model_name}_150k_confusion_matrix.csv"
-
-    cm_df.to_csv(cm_path)
-
-    # Validation predictions
-    predictions_df = pd.DataFrame({
-        "actual_issue": np.asarray(y_val),
-        "predicted_issue": np.asarray(y_pred),
-        "correct": np.asarray(y_val) == np.asarray(y_pred),
-    })
-
-    predictions_path = REPORT_DIR / f"{model_name}_150k_predictions.csv"
-
-    predictions_df.to_csv(predictions_path, index=False)
-
     # Experiment metrics
     metrics = {
-        "experiment_id": experiment_id,
         "model": model_name,
         "features": "TF-IDF unigrams and bigrams",
         "max_features": MAX_FEATURES,
@@ -110,27 +77,6 @@ def save_experiment_results(
         "number_of_categories": len(labels),
     }
 
-    metrics_df = pd.DataFrame([metrics])
-
-    metrics_path = REPORT_DIR / f"{model_name}_150k_metrics.csv"
-
-    metrics_df.to_csv(metrics_path, index=False)
-
-    # Update combined experiment results
-    summary_path = REPORT_DIR / "issue_experiment_results.csv"
-
-    if summary_path.exists():
-        existing = pd.read_csv(summary_path)
-
-        combined = pd.concat(
-            [existing, metrics_df],
-            ignore_index=True,
-        )
-    else:
-        combined = metrics_df
-
-    combined.to_csv(summary_path, index=False)
-
     print("\n" + "=" * 65, flush=True)
     print(f"{model_name.upper()} VALIDATION RESULTS", flush=True)
     print("=" * 65, flush=True)
@@ -140,11 +86,6 @@ def save_experiment_results(
     print(f"Weighted-F1:    {weighted_f1:.4f}", flush=True)
     print(f"Training time:  {training_time:.2f} seconds", flush=True)
     print(f"Prediction time:{prediction_time:.2f} seconds", flush=True)
-
-    print(f"\nReport saved: {report_path}", flush=True)
-    print(f"Confusion matrix saved: {cm_path}", flush=True)
-    print(f"Predictions saved: {predictions_path}", flush=True)
-    print(f"Metrics saved: {metrics_path}", flush=True)
 
     return metrics
 

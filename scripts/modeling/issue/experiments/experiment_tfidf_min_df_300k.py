@@ -10,7 +10,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
-    confusion_matrix,
     f1_score,
     precision_score,
     recall_score,
@@ -270,31 +269,14 @@ def run_experiment(min_df):
 
     # Save classification report
 
-    report = classification_report(y_val, y_pred, labels=labels, output_dict=True, zero_division=0)
+    if min_df == 5:
+        report = classification_report(y_val, y_pred, labels=labels, output_dict=True, zero_division=0)
 
-    report_df = pd.DataFrame(report).transpose()
+        report_df = pd.DataFrame(report).transpose()
 
-    report_path = REPORT_DIR / f"issue_min_df{min_df}_classification_report.csv"
+        report_path = REPORT_DIR / f"issue_min_df5_classification_report.csv"
 
-    report_df.to_csv(report_path)
-
-    # Save confusion matrix
-
-    cm = confusion_matrix(y_val, y_pred, labels=labels)
-
-    cm_df = pd.DataFrame(cm, index=labels, columns=labels)
-
-    cm_path = REPORT_DIR / f"issue_min_df{min_df}_confusion_matrix.csv"
-
-    cm_df.to_csv(cm_path)
-
-    # Save individual metrics
-
-    metrics_path = REPORT_DIR / f"issue_min_df{min_df}_metrics.csv"
-
-    pd.DataFrame([metrics]).to_csv(metrics_path, index=False)
-
-    print("\nExperiment reports saved.")
+        report_df.to_csv(report_path)
 
     return metrics
 

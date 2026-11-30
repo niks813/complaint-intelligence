@@ -138,12 +138,12 @@ convergence_warnings = any(
     for w in caught_warnings
 )
 
+print(f"Convergence warning: {convergence_warnings}")
+
 print(
     f"Converged within max iter: "
     f"{linearsvc_model.n_iter_ < linearsvc_model.max_iter}"
 )
-
-print(f"Converged within max iter: {linearsvc_model.n_iter_ < 1000}")
 print(f"Number of iterations: {linearsvc_model.n_iter_}")
 
 # Predict on the validation set.

@@ -1,0 +1,6 @@
+Result,Count,Percentage
+Total validation records,55974,100.0
+Both correct,44583,79.64948011576803
+"Baseline correct, Weighted incorrect",3253,5.811626826740987
+"Baseline incorrect, Weighted correct",1954,3.4909064922999966
+Both incorrect,6184,11.047986565190982

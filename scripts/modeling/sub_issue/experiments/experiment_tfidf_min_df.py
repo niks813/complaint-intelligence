@@ -128,6 +128,9 @@ def main():
     baseline_vectorizer = baseline_pipeline.named_steps["tfidf"]
     baseline_classifier = baseline_pipeline.named_steps["classifier"]
 
+    if not isinstance(baseline_classifier, LinearSVC):
+        raise TypeError("Baseline classifier is not a LinearSVC.")
+
     if not isinstance(baseline_vectorizer, TfidfVectorizer):
         raise TypeError("Baseline TF-IDF step is not a TfidfVectorizer.")
 
@@ -149,7 +152,7 @@ def main():
 
     print("\nEvaluating existing min_df=2 baseline...")
 
-    baseline_metrics, baseline_predictions = evaluate_model(baseline_classifier, X_val_baseline, y_val)
+    baseline_metrics, _ = evaluate_model(baseline_classifier, X_val_baseline, y_val)
 
     results.append({
         "min_df": 2,
@@ -159,10 +162,6 @@ def main():
         "iterations": int(baseline_classifier.n_iter_),
         "model": "Existing baseline",
     })
-
-    baseline_report = classification_report(y_val, baseline_predictions, labels=labels, output_dict=True, zero_division=0)
-
-    pd.DataFrame(baseline_report).transpose().to_csv(REPORT_DIR / "min_df2_classification_report.csv")
 
     for min_df_value in MIN_DF_VALUES:
         print("\n" + "=" * 60)
@@ -240,9 +239,10 @@ def main():
             "model": "New experiment",
         })
 
-        report = classification_report(y_val, predictions, labels=labels, output_dict=True, zero_division=0)
+        if min_df_value == 3:
+            report = classification_report(y_val, predictions, labels=labels, output_dict=True, zero_division=0)
 
-        pd.DataFrame(report).transpose().to_csv(REPORT_DIR / f"min_df{min_df_value}_classification_report.csv")
+            pd.DataFrame(report).transpose().to_csv(REPORT_DIR / f"min_df3_classification_report.csv")
 
         pipeline = Pipeline([
             ("tfidf", vectorizer),

@@ -3,11 +3,9 @@ import warnings
 import joblib
 
 import pandas as pd
-import numpy as np
 
 from pathlib import Path
 
-from sklearn.svm import LinearSVC
 from sklearn.base import clone
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.metrics import (
@@ -15,7 +13,6 @@ from sklearn.metrics import (
     f1_score,
     classification_report,
 )
-from sklearn.pipeline import Pipeline
 
 # Configuration
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
