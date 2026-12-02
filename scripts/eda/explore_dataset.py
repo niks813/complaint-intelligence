@@ -12,6 +12,7 @@ REQUIRED_COLUMNS = [
     "Date received",
     "Product",
     "Issue",
+    "Sub-issue",
     "Company",
     "Consumer complaint narrative",
     "Company response to consumer",
@@ -20,7 +21,10 @@ REQUIRED_COLUMNS = [
 
 # Check that the input dataset exists.
 if not DATA_PATH.is_file():
-    raise FileNotFoundError(f"File not found: {DATA_PATH}")
+    raise FileNotFoundError(
+        "Cleaned dataset not found. "
+        "Run the data preparation script first."
+    )
 
 # Create the output directory for figures if it doesn't exist.
 FIGURES_PATH.mkdir(parents=True, exist_ok=True)
@@ -54,6 +58,13 @@ if invalid_dates > 0:
 
 # Calculate the length of each complaint narrative and store it in a new column.
 narrative = df["Consumer complaint narrative"].str.strip()
+
+if narrative.eq("").any():
+    raise ValueError(
+        "Found empty complaint narratives. "
+        "Validate the cleaned dataset before continuing."
+    )
+
 df["narrative_length"] = narrative.str.len()
 
 print("=== Dataset Overview ===")
@@ -66,6 +77,7 @@ print(f"Columns: {len(df.columns):,}")
 print(f"Date range: {earliest_date} to {latest_date}")
 print(f"Unique products: {df['Product'].nunique():,}")
 print(f"Unique issues: {df['Issue'].nunique():,}")
+print(f"Unique sub-issues: {df['Sub-issue'].nunique():,}")
 print(f"Unique companies: {df['Company'].nunique():,}")
 
 print("\n=== Top Products ===")
@@ -111,7 +123,34 @@ plt.tight_layout()
 plt.savefig(FIGURES_PATH / "top_products.png", dpi=150)
 plt.close()
 
-# Plot 2: Narrative length distribution, excluding extreme values
+# Plot 2: Most frequent complaint issues
+df["Issue"].value_counts().head(15).sort_values().plot(
+    kind="barh",
+    figsize=(11, 7),
+)
+
+plt.title("Top 15 Issues by Complaint Narrative Count")
+plt.xlabel("Number of complaints")
+plt.ylabel("Issue")
+plt.tight_layout()
+plt.savefig(FIGURES_PATH / "top_issues.png", dpi=150)
+plt.close()
+
+
+# Plot 3: Most frequent complaint sub-issues
+df["Sub-issue"].value_counts().head(15).sort_values().plot(
+    kind="barh",
+    figsize=(11, 7),
+)
+
+plt.title("Top 15 Sub-issues by Complaint Narrative Count")
+plt.xlabel("Number of complaints")
+plt.ylabel("Sub-issue")
+plt.tight_layout()
+plt.savefig(FIGURES_PATH / "top_sub_issues.png", dpi=150)
+plt.close()
+
+# Plot 4: Narrative length distribution, excluding extreme values
 length_limit = df["narrative_length"].quantile(0.99)
 
 df.loc[
@@ -130,7 +169,7 @@ plt.tight_layout()
 plt.savefig(FIGURES_PATH / "narrative_lengths.png", dpi=150)
 plt.close()
 
-# Plot 3: Complaint volume over time
+# Plot 5: Complaint volume over time
 monthly_counts = (
     df.set_index("Date received")
     .resample("MS")
@@ -145,4 +184,7 @@ plt.tight_layout()
 plt.savefig(FIGURES_PATH / "monthly_complaints.png", dpi=150)
 plt.close()
 
-print("\nEDA figures saved to:", FIGURES_PATH)
+print(
+    "\nEDA figures saved to:",
+    FIGURES_PATH.relative_to(PROJECT_ROOT),
+)

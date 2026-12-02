@@ -6,7 +6,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT / "data" / "processed" / "complaints_cleaned.csv"
 
 if not DATA_PATH.is_file():
-    raise FileNotFoundError(f"File not found: {DATA_PATH}")
+    raise FileNotFoundError(
+        "Cleaned dataset not found. "
+        "Run the data preparation script first."
+    )
 
 df = pd.read_csv(
     DATA_PATH,
@@ -57,20 +60,6 @@ print(
 )
 
 if not conflicting_groups.empty:
-    print("\n=== Examples of Conflicting Groups ===")
-
-    examples = (
-        conflicting_rows[
-            conflicting_rows["normalized_narrative"].isin(
-                conflicting_groups.index[:5]
-            )
-        ]
-        .groupby("normalized_narrative")["Product"]
-        .agg(lambda labels: sorted(set(labels)))
-    )
-
-    print(examples.to_string())
-
     print("\n=== Product Distribution Among Conflicting Rows ===")
     print(conflicting_rows["Product"].value_counts().to_string())
 
@@ -82,6 +71,5 @@ if not conflicting_groups.empty:
     )
 else:
     print("\nNo conflicting Product labels found.")
-
 
 print("\nDuplicate check completed.")

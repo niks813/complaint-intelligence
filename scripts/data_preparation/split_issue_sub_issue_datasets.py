@@ -39,12 +39,15 @@ def split_dataset(dataset_name, input_path, target_column):
         keep_default_na=False,
     )
 
-    required_columns = {
+    required_columns = [
         "Consumer complaint narrative",
         target_column,
-    }
+    ]
 
-    missing_columns = required_columns - set(df.columns)
+    missing_columns = [
+        column for column in required_columns
+        if column not in df.columns
+    ]
 
     if missing_columns:
         raise ValueError(f"Missing required columns: {sorted(missing_columns)}")
@@ -217,8 +220,15 @@ def split_dataset(dataset_name, input_path, target_column):
     print("\nNarrative overlap check: Passed")
     print("All retained categories present in all splits.")
 
-    print(f"\nModeling dataset saved: {modeling_path}")
-    print(f"Split files saved: {output_dir}")
+    print(
+        "\nModeling dataset saved: "
+        f"{modeling_path.relative_to(PROJECT_ROOT)}"
+    )
+
+    print(
+        "Split files saved: "
+        f"{output_dir.relative_to(PROJECT_ROOT)}"
+    )
 
 
 # Process both datasets

@@ -15,8 +15,11 @@ DATE_COLUMN = "Date received"
 
 
 def inspect_historical_dataset():
-    if not ZIP_PATH.exists():
-        raise FileNotFoundError(f"Historical dataset not found: {ZIP_PATH}")
+    if not ZIP_PATH.is_file():
+        raise FileNotFoundError(
+            "Historical dataset not found. "
+            "Place the CFPB ZIP archive in data/raw/."
+        )
 
     total_rows = 0
     narrative_rows = 0
@@ -90,8 +93,14 @@ def inspect_historical_dataset():
     print(f"Total rows: {total_rows:,}")
     print(f"Non-empty narratives: {narrative_rows:,}")
     print(f"Narrative coverage: {coverage:.2f}%")
-    print("Earliest complaint date:", date_min)
-    print("Latest complaint date:", date_max)
+    print(
+        "Earliest complaint date:",
+        date_min.date() if date_min is not None else "Unavailable",
+    )
+    print(
+        "Latest complaint date:",
+        date_max.date() if date_max is not None else "Unavailable",
+    )
 
 
 def main():

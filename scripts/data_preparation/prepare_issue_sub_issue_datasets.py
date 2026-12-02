@@ -27,14 +27,17 @@ def prepare_classification_dataset(target_column, output_path):
     print("=" * 65)
 
     # Validate required columns before loading
-    required_columns = {
+    required_columns = [
         "Consumer complaint narrative",
         target_column,
-    }
+    ]
 
     available_columns = set(pd.read_csv(DATA_PATH, nrows=0).columns)
 
-    missing_columns = required_columns - available_columns
+    missing_columns = [
+        column for column in required_columns
+        if column not in available_columns
+    ]
 
     if missing_columns:
         raise ValueError(
@@ -154,7 +157,10 @@ def prepare_classification_dataset(target_column, output_path):
 
     print(model_df[target_column].value_counts().head(10).to_string())
 
-    print(f"\nSaved to: {output_path}")
+    print(
+    "\nSaved to: "
+    f"{output_path.relative_to(PROJECT_ROOT)}"
+    )
 
 
 # Prepare both datasets independently

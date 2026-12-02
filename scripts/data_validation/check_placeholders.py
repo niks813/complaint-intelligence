@@ -24,6 +24,8 @@ COLUMNS_TO_CHECK = [
     "Timely response?",
 ]
 
+# Candidate missing-value and placeholder strings.
+# These are inspected, not automatically treated as missing in every context.
 PLACEHOLDERS = {
     "",
     "n/a",
@@ -39,7 +41,10 @@ PLACEHOLDERS = {
 
 def inspect_placeholders():
     if not ZIP_PATH.exists():
-        raise FileNotFoundError(f"Dataset not found: {ZIP_PATH}")
+        raise FileNotFoundError(
+            "Raw dataset not found. "
+            "Place the CFPB ZIP archive in data/raw/."
+        )
 
     counts = {
         column: Counter()

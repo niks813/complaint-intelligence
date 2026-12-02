@@ -57,7 +57,8 @@ def redact_narrative(text):
 def main():
     if not ZIP_PATH.exists():
         raise FileNotFoundError(
-            f"ZIP file not found: {ZIP_PATH}"
+            "Raw CFPB ZIP file not found. "
+            "Place the historical export in data/raw/."
         )
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -114,6 +115,9 @@ def main():
                     if chunk.empty:
                         continue
 
+                    # Redaction is applied to complaint narratives only.
+                    # It is preliminary regex-based filtering, not comprehensive anonymization.
+
                     # Redact retained narratives.
                     cleaned_text = []
 
@@ -167,7 +171,10 @@ def main():
     for key, count in redaction_counts.items():
         print(f"{key}: {count:,}")
 
-    print(f"\nOutput saved to: {OUTPUT_PATH}")
+    print(
+        "\nOutput saved to: "
+        f"{OUTPUT_PATH.relative_to(PROJECT_ROOT)}"
+    )
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 import pytest
 
 from src.preprocessing.prepare_data import redact_narrative
-from src.preprocessing.pii_patterns import PII_PATTERNS
+from src.preprocessing.pii_patterns import PII_PATTERNS, REPLACEMENTS
 
 
 TEST_CASES = [
@@ -40,6 +40,9 @@ TEST_CASES = [
         "The number is 2125551234.",
         {"email": 0, "ssn": 0, "phone": 0, "long_number": 1},
     ),
+
+    # Documents a known limitation: the current regex patterns
+    # do not detect personal names or street addresses.
     (
         "Name and street address",
         "My name is Alex Smith and I live at 10 Main Street.",
@@ -65,10 +68,17 @@ TEST_CASES = [
 def test_redact_narrative(name, text, expected):
     cleaned_text, counts = redact_narrative(text)
 
+    # Verify the number of detected and redacted occurrences.
     assert counts == expected, name
 
     for key, count in expected.items():
+        # Verify that the expected replacement marker was inserted.
+        assert cleaned_text.count(REPLACEMENTS[key]) == count, (
+            f"{name}: incorrect number of {key} replacement markers"
+        )
+
         if count > 0:
+            # Verify that the original PII pattern no longer remains.
             assert not PII_PATTERNS[key].search(cleaned_text), (
                 f"{name}: {key} was not fully redacted"
             )

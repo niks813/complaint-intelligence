@@ -1,19 +1,19 @@
 # Data processing
-pandas
-numpy
+pandas==3.0.6
+numpy==2.5.4
 
 # Visualization and exploratory data analysis
-matplotlib
-seaborn
+matplotlib==3.11.2
+seaborn==0.13.2
 
 # Machine learning
-scikit-learn
-scipy
-joblib
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
 
-# Notebook support in VS Code
-jupyter
-ipykernel
+# Notebook support
+jupyter==1.1.1
+ipykernel==7.4.0
 
-# Data quality and validation
-pandera
+# Testing
+pytest==9.2.0

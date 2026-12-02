@@ -6,6 +6,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT / "data" / "processed" / "complaints_cleaned.csv"
 
 CHUNK_SIZE = 20_000
+# Expected retained rows for the selected historical CFPB export.
 EXPECTED_ROWS = 439_860
 
 REQUIRED_COLUMNS = {
@@ -15,7 +16,7 @@ REQUIRED_COLUMNS = {
 }
 
 if not DATA_PATH.exists():
-    raise FileNotFoundError(f"File not found: {DATA_PATH}")
+    raise FileNotFoundError("Cleaned dataset not found. Run the data preparation script first.")
 
 total_rows = 0
 empty_narratives = 0
@@ -44,13 +45,11 @@ for chunk in pd.read_csv(
 ):
     if expected_columns is None:
         expected_columns = chunk.columns.tolist()
-        print("Columns:", expected_columns)
+        print("Number of columns:", len(expected_columns))
 
         missing_columns = REQUIRED_COLUMNS - set(expected_columns)
         if missing_columns:
-            raise ValueError(
-                f"Missing required columns: {sorted(missing_columns)}"
-            )
+            raise ValueError(f"Missing required columns: {sorted(missing_columns)}")
 
     total_rows += len(chunk)
 
@@ -74,10 +73,7 @@ for chunk in pd.read_csv(
         )
         longest_text = max(longest_text, int(lengths.max()))
 
-    dates = pd.to_datetime(
-        chunk["Date received"],
-        errors="coerce",
-    )
+    dates = pd.to_datetime(chunk["Date received"], errors="coerce")
     invalid_dates += int(dates.isna().sum())
     valid_dates = dates.dropna()
 
@@ -129,21 +125,13 @@ print("Row count matches expected:", row_count_matches)
 critical_errors = []
 
 if not row_count_matches:
-    critical_errors.append(
-        f"Row count mismatch: expected {EXPECTED_ROWS:,}, got {total_rows:,}"
-    )
+    critical_errors.append(f"Row count mismatch: expected {EXPECTED_ROWS:,}, got {total_rows:,}")
 
 if empty_narratives > 0:
-    critical_errors.append(
-        f"Found {empty_narratives:,} empty narratives."
-    )
+    critical_errors.append(f"Found {empty_narratives:,} empty narratives.")
 
 if invalid_dates > 0:
-    critical_errors.append(
-        f"Found {invalid_dates:,} invalid dates."
-    )
+    critical_errors.append(f"Found {invalid_dates:,} invalid dates.")
 
 if critical_errors:
-    raise ValueError(
-        "Critical validation errors found:\n" + "\n".join(critical_errors)
-    )
+    raise ValueError("Critical validation errors found:\n" + "\n".join(critical_errors))

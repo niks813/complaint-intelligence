@@ -1,5 +1,0 @@
-Threshold,Coverage (%),Review Rate (%),Auto-Accept Accuracy (%),Errors Sent for Review (%)
-0.25,91.38,8.62,90.26,33.2
-0.5,83.42,16.58,92.73,54.49
-0.75,75.45,24.55,94.54,69.1
-1.0,67.05,32.95,96.0,79.88

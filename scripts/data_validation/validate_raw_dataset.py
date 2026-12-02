@@ -23,9 +23,10 @@ PATTERN_LABELS = {
 
 
 def validate_raw_dataset():
-    if not ZIP_PATH.exists():
+    if not ZIP_PATH.is_file():
         raise FileNotFoundError(
-            f"Dataset not found: {ZIP_PATH}"
+            "Raw dataset not found. "
+            "Place the CFPB ZIP archive in data/raw/."
         )
 
     total_rows = 0
@@ -72,10 +73,10 @@ def validate_raw_dataset():
                 for column in chunk.columns:
                     missing = int(chunk[column].str.strip().eq("").sum())
 
-                    missing_counts[column] = (missing_counts.get(column, 0) + missing)
+                    missing_counts[column] = missing_counts.get(column, 0) + missing
 
                 # Keep only non-empty narratives for PII checks.
-                narratives = (chunk[NARRATIVE_COLUMN].str.strip())
+                narratives = chunk[NARRATIVE_COLUMN].str.strip()
 
                 narratives = narratives[narratives.ne("")]
 
@@ -86,11 +87,7 @@ def validate_raw_dataset():
 
                     pattern = PII_PATTERNS[pattern_key]
 
-                    matches = narratives.str.contains(
-                        pattern,
-                        regex=True,
-                        na=False,
-                    )
+                    matches = narratives.str.contains(pattern, regex=True, na=False)
 
                     pattern_counts[label] += int(matches.sum())
 
@@ -106,12 +103,7 @@ def validate_raw_dataset():
 
     print(f"Narrative coverage: {coverage:.2f}%")
 
-    print("\nEmpty values per column:")
-
-    for column, count in missing_counts.items():
-        print(f"{column}: {count:,}")
-
-    print("\nNarratives matching common sensitive-data patterns:")
+    print("\nNarratives matching selected PII patterns:")
 
     for label, count in pattern_counts.items():
         percentage = (
@@ -127,7 +119,8 @@ def validate_raw_dataset():
 
     print(
         "\nNote: Counts represent narratives containing at least "
-        "one match, not individual occurrences or replacements."
+        "one match for each selected pattern, not individual "
+        "occurrences or successful redactions."
     )
 
     print("Regex-based checks are not comprehensive PII detection.")

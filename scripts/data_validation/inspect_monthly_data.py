@@ -1,5 +1,6 @@
 import zipfile
 from pathlib import Path
+from collections import defaultdict
 
 import pandas as pd
 
@@ -15,10 +16,13 @@ NARRATIVE_COLUMN = "Consumer complaint narrative"
 
 
 def inspect_monthly_data():
-    if not ZIP_PATH.exists():
-        raise FileNotFoundError(f"Dataset not found: {ZIP_PATH}")
+    if not ZIP_PATH.is_file():
+        raise FileNotFoundError(
+            "Historical dataset not found. "
+            "Place the CFPB ZIP archive in data/raw/."
+        )
 
-    monthly = {}
+    monthly = defaultdict(lambda: [0, 0])
 
     with zipfile.ZipFile(ZIP_PATH) as archive:
         csv_files = [
@@ -54,6 +58,7 @@ def inspect_monthly_data():
 
                 narrative_present = chunk[NARRATIVE_COLUMN].str.strip().ne("")
 
+                # Records with invalid dates are excluded from monthly aggregation.
                 report = pd.DataFrame({
                     "month": dates.dt.to_period("M"),
                     "has_narrative": narrative_present,
@@ -67,9 +72,6 @@ def inspect_monthly_data():
                 )
 
                 for month, row in grouped.iterrows():
-                    if month not in monthly:
-                        monthly[month] = [0, 0]
-
                     monthly[month][0] += int(row["total"])
                     monthly[month][1] += int(row["narratives"])
 

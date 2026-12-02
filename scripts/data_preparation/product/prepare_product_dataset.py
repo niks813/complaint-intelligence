@@ -91,4 +91,7 @@ print(f"Unique product classes: {model_df['Product'].nunique()}")
 
 print("\nProduct distribution:")
 print(model_df["Product"].value_counts().to_string())
-print(f"\nSaved to: {OUTPUT_PATH}")
+print(
+    "\nSaved to: "
+    f"{OUTPUT_PATH.relative_to(PROJECT_ROOT)}"
+)

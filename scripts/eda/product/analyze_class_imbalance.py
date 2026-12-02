@@ -8,7 +8,10 @@ TRAIN_PATH = PROJECT_ROOT / "data" / "processed" / "product" / "split" / "train.
 
 # Check if the training data file exists
 if not TRAIN_PATH.exists():
-    raise FileNotFoundError(f"Training data file not found at {TRAIN_PATH}. Please ensure the file exists.")
+    raise FileNotFoundError(
+        "Product training dataset not found. "
+        "Run the Product dataset preparation and splitting scripts first."
+    )
 
 # Load the training data
 train_df = pd.read_csv(
@@ -23,6 +26,9 @@ if train_df.empty:
 # Check required column in the training data
 if "Product" not in train_df.columns:
     raise ValueError("The 'Product' column is missing from the training data. Please ensure the column exists.")
+
+if train_df["Product"].str.strip().eq("").any():
+    raise ValueError("The Product column contains empty labels.")
 
 # Count the number of samples for each product
 product_counts = train_df["Product"].value_counts()
@@ -62,6 +68,12 @@ baseline_recall = {
     "Vehicle loan or lease": 0.63,
 }
 
+if set(product_counts.index) != set(validation_support):
+    raise ValueError("Training classes and validation support classes do not match.")
+
+if set(product_counts.index) != set(baseline_recall):
+    raise ValueError("Training classes and baseline recall classes do not match.")
+
 analysis_df = pd.DataFrame({
     "Training records": product_counts,
     "Training percentage": product_percentages,
@@ -69,7 +81,7 @@ analysis_df = pd.DataFrame({
     "Baseline recall": pd.Series(baseline_recall),
 })
 
-analysis_df = analysis_df.sort_values("Training records")
+analysis_df = analysis_df.sort_values("Training records", ascending=False)
 
 print("\nClass imbalance vs baseline performance:")
 print(analysis_df.to_string())
