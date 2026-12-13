@@ -20,6 +20,9 @@ models/
 *.joblib
 *.pkl
 
+# Validation reports - do not commit
+reports/data_validation/
+
 # Prediction outputs - do not commit
 **/*predictions*.csv
 
