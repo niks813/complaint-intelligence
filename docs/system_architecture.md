@@ -145,30 +145,49 @@ For each classification target, the inference component provides:
 
 The decision-score margin is a measure of separation between the leading class scores. It is not a calibrated probability and should not be interpreted as a guarantee of prediction correctness.
 
-## 7. Planned System Extension
+## 7. System Extension: AI-Powered Complaint Assistance
 
-The long-term objective is to extend the classification system into an AI-powered consumer complaint resolution assistant.
-The planned extension may use the structured classification results to support retrieval of relevant, authoritative consumer protection information.
+The original classification system has been extended with an LLM-based complaint assistance component.
 
-A possible future workflow is:
+The implemented workflow is:
 ```
-flowchart TD
+    flowchart TD
     A["Consumer Complaint Narrative"] --> B["Complaint Classification"]
-    B --> C["Structured Complaint Information"]
-    C --> D["Relevant Information Retrieval"]
-    D --> E["Source-Grounded AI Response"]
-    E --> F["Resolution Guidance for User"]
-    F --> G["Human Verification Where Needed"]
+    B --> C["Structured Classification Results"]
+    A --> D["LLM Complaint Assistance"]
+    C --> D
+    E["Handling Context"] --> D
+    D --> F["Structured Complaint Guidance"]
+    F --> G["Pydantic Response Validation"]
+    G --> H["API Response"]
 ```
-Potential future components include:
+The LLM component uses the complaint narrative, classification results, and selected handling context to generate structured guidance.
 
-- A retrieval system for relevant official consumer protection resources.
-- A language model to explain retrieved information in accessible language.
-- Source references so users can verify the information.
-- An interface for submitting complaint narratives and viewing results.
+Supported handling contexts include:
+
+- Regulator
+- Financial Company
+- Consumer Support
+- Unspecified
+
+The generated guidance includes a complaint summary, issue explanation, recommended steps, information to prepare, and important notes.
+
+The component supports local and hosted LLM providers through a provider-independent interface. Its output is validated against predefined Pydantic schemas.
+
+### Future Extension: Source-Grounded Guidance
+
+A possible future extension is to introduce retrieval-augmented generation (RAG) using authoritative consumer protection resources.
+
+Potential components include:
+
+- Retrieval of relevant official consumer protection information.
+- Source-grounded explanations using retrieved material.
+- References allowing users to verify information.
 - Additional safeguards against unsupported or misleading guidance.
 
-This is a proposed extension, not a description of currently implemented functionality. Any future resolution guidance will need appropriate source verification and clear limitations.
+Source-grounded retrieval is planned functionality and is not currently implemented. The existing LLM assistant does not independently verify its guidance against authoritative external sources.
+
+Any future resolution guidance will require appropriate source verification, evaluation, and human oversight.
 
 ## 8. Design Considerations
 
@@ -177,8 +196,9 @@ The architecture follows several design principles:
 - **Separation of concerns:** Data preparation, model training, model loading, and inference are maintained as separate components.
 - **Independent classifiers:** Each classification target has its own dataset, training process, and model pipeline.
 - **Reproducibility:** Reusable scripts provide the source of truth for data preparation and model development.
-- **Modularity:** The inference component provides a common interface without coupling callers to individual model-loading details.
-- **Privacy awareness:** Preliminary PII redaction is applied during data preparation, with raw and processed datasets excluded from public version control.
-- **Extensibility:** The inference layer provides a foundation for future API and resolution-assistant components.
+- **Modularity:** The inference and LLM components use defined interfaces, reducing dependency on individual model implementations or LLM providers.
+- **Privacy awareness:** Preliminary PII redaction is applied during data preparation. Raw and processed datasets, trained models, and environment secrets are excluded from public version control.
+- **Structured validation:** Pydantic schemas validate API inputs and structured LLM responses. Structural validation does not guarantee factual correctness.
+- **Extensibility:** The existing API and provider-independent LLM architecture provide a foundation for future retrieval and user-interface components.
 
-The current architecture is a locally executable machine learning system. Additional service, retrieval, and user-interface layers will be introduced as the project develops.
+The current system supports local complaint classification and LLM-generated assistance through a FastAPI interface. Retrieval-augmented generation and source-grounded resolution guidance remain future extensions.

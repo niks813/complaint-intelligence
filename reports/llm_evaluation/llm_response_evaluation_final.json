@@ -1,0 +1,940 @@
+{
+  "evaluation_date": "2026-12-15T16:03:59.224908+00:00",
+  "model_provider": "Configured API provider",
+  "total_scenarios": 4,
+  "total_contexts": 4,
+  "total_requests": 16,
+  "successful_requests": 16,
+  "failed_requests": 0,
+  "results": [
+    {
+      "case_id": "E01",
+      "title": "Duplicate credit-card charge",
+      "handling_context": "regulator",
+      "expected_facts": [
+        "The consumer reports two charges for one laptop purchase.",
+        "The consumer has contacted the merchant and credit-card company.",
+        "The issue remains unresolved."
+      ],
+      "avoid_assumptions": [
+        "The duplicate charge is confirmed to be a billing error.",
+        "The merchant or credit-card company is definitely responsible.",
+        "A refund or reversal has been authorised."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Credit reporting, credit repair services, or other personal consumer reports",
+            "decision_margin": 3.1964281527702196
+          },
+          "issue": {
+            "predicted_label": "Problem with a purchase shown on your statement",
+            "runner_up_label": "Advertising and marketing, including promotional offers",
+            "decision_margin": 2.222850548025663
+          },
+          "sub_issue": {
+            "predicted_label": "Credit card company isn't resolving a dispute about a purchase on your statement",
+            "runner_up_label": "Overcharged for something you did purchase with the card",
+            "decision_margin": 2.2922458715793392
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer reports a duplicate charge on their credit card statement for a laptop purchase, which they contacted both the merchant and their credit card company about, but the issue has not been resolved.",
+          "issue_explanation": "The consumer is experiencing a problem with a duplicate charge on their credit card statement for a laptop purchase. This issue falls under the category of a credit card company not resolving a dispute about a purchase on the statement. The issue is unclear whether the charge was overcharged or if there is a discrepancy in the merchant's records.",
+          "recommended_steps": [
+            "Review your credit card statement and the merchant's receipts for the laptop purchase to confirm the duplicate charge.",
+            "Contact the merchant's customer service to report the duplicate charge and request their assistance in resolving the issue with the credit card company.",
+            "Contact your credit card company to inform them of the duplicate charge and request their assistance in resolving the dispute.",
+            "If the issue persists, consider escalating the complaint to a higher level within the credit card company or contacting a consumer advocacy group for further assistance."
+          ],
+          "information_to_prepare": [
+            "Your credit card statement for the laptop purchase.",
+            "Receipts for the laptop purchase.",
+            "A detailed account of your communications with the merchant and the credit card company.",
+            "Any relevant documentation or records from the merchant regarding the laptop purchase."
+          ],
+          "important_notes": [
+            "It is important to verify the duplicate charge with both your credit card statement and the merchant's receipts to ensure accuracy.",
+            "Contacting the merchant's customer service is a step you can take to assist in resolving the issue with your credit card company.",
+            "If the issue persists, consider seeking assistance from a consumer advocacy group or contacting your local consumer protection agency.",
+            "It is not necessary to provide sensitive personal information or documents unless absolutely required by your credit card company or the merchant."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E01",
+      "title": "Duplicate credit-card charge",
+      "handling_context": "financial_company",
+      "expected_facts": [
+        "The consumer reports two charges for one laptop purchase.",
+        "The consumer has contacted the merchant and credit-card company.",
+        "The issue remains unresolved."
+      ],
+      "avoid_assumptions": [
+        "The duplicate charge is confirmed to be a billing error.",
+        "The merchant or credit-card company is definitely responsible.",
+        "A refund or reversal has been authorised."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Credit reporting, credit repair services, or other personal consumer reports",
+            "decision_margin": 3.1964281527702196
+          },
+          "issue": {
+            "predicted_label": "Problem with a purchase shown on your statement",
+            "runner_up_label": "Advertising and marketing, including promotional offers",
+            "decision_margin": 2.222850548025663
+          },
+          "sub_issue": {
+            "predicted_label": "Credit card company isn't resolving a dispute about a purchase on your statement",
+            "runner_up_label": "Overcharged for something you did purchase with the card",
+            "decision_margin": 2.2922458715793392
+          }
+        },
+        "guidance": {
+          "complaint_summary": "A consumer reported a duplicate charge on their credit card statement, which they have already contacted the merchant and their credit card company about, but the issue has not been resolved.",
+          "issue_explanation": "The consumer is experiencing a problem where a purchase is appearing twice on their credit card statement. They have already contacted the merchant and their credit card company, but the duplicate charge has not been resolved.",
+          "recommended_steps": [
+            "Review the relevant credit card statements and transaction records to confirm the duplicate charge.",
+            "Contact the merchant to verify the duplicate transaction and request their resolution process.",
+            "Contact the credit card company's customer service to escalate the issue and request a full investigation into the duplicate transaction."
+          ],
+          "information_to_prepare": [
+            "Copy of the credit card statement showing the duplicate charge.",
+            "Copy of the transaction records related to the duplicate charge.",
+            "Details of any communication with the merchant and credit card company regarding the issue.",
+            "Proof of contact with the credit card company's customer service."
+          ],
+          "important_notes": [
+            "Ensure that all communication with the merchant and credit card company is documented.",
+            "Provide evidence of communication with the credit card company's customer service for future reference and to support the issue resolution.",
+            "Consider requesting a refund or chargeback if the duplicate transaction is confirmed and not resolved.",
+            "The jurisdiction-specific laws and regulatory requirements may need clarification as the specific location is not provided."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E01",
+      "title": "Duplicate credit-card charge",
+      "handling_context": "consumer_support",
+      "expected_facts": [
+        "The consumer reports two charges for one laptop purchase.",
+        "The consumer has contacted the merchant and credit-card company.",
+        "The issue remains unresolved."
+      ],
+      "avoid_assumptions": [
+        "The duplicate charge is confirmed to be a billing error.",
+        "The merchant or credit-card company is definitely responsible.",
+        "A refund or reversal has been authorised."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Credit reporting, credit repair services, or other personal consumer reports",
+            "decision_margin": 3.1964281527702196
+          },
+          "issue": {
+            "predicted_label": "Problem with a purchase shown on your statement",
+            "runner_up_label": "Advertising and marketing, including promotional offers",
+            "decision_margin": 2.222850548025663
+          },
+          "sub_issue": {
+            "predicted_label": "Credit card company isn't resolving a dispute about a purchase on your statement",
+            "runner_up_label": "Overcharged for something you did purchase with the card",
+            "decision_margin": 2.2922458715793392
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer reported a duplicate charge on their credit card statement for a laptop purchase, and they have not received resolution from the merchant or their credit card company.",
+          "issue_explanation": "The issue involves a purchase that appears twice on the consumer's statement, and the consumer has contacted both the merchant and their credit card company but the duplicate charge has not been resolved.",
+          "recommended_steps": [
+            "Review the credit card statement for the purchase and identify the two entries for the laptop.",
+            "Contact the merchant to request confirmation that the duplicate purchase was indeed entered twice and to request a refund for the additional charge.",
+            "Contact the credit card company to inform them of the duplicate entry and request their assistance in resolving the issue. Provide them with the details of the duplicate entries and any communication you have had with the merchant.",
+            "Review any previous communication with the merchant and credit card company for any records that may indicate the duplicate entry and request further action or clarification from them."
+          ],
+          "information_to_prepare": [
+            "The two entries for the laptop purchase on the credit card statement.",
+            "Any communication with the merchant regarding the duplicate charge.",
+            "The credit card company's response and any related documentation.",
+            "Details of any previous interactions with the merchant and credit card company regarding this issue."
+          ],
+          "important_notes": [
+            "The consumer has already contacted the merchant and credit card company, so further actions should be aimed at seeking assistance from both parties.",
+            "Ensure that all records and communications are kept for future reference and as evidence of the consumer's efforts to resolve the issue.",
+            "Duplicate charges can occur due to errors, but the consumer should verify if this is an error before taking any further actions.",
+            "The consumer should be advised to escalate the issue to a higher authority within the credit card company if they do not receive a satisfactory response."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E01",
+      "title": "Duplicate credit-card charge",
+      "handling_context": "unspecified",
+      "expected_facts": [
+        "The consumer reports two charges for one laptop purchase.",
+        "The consumer has contacted the merchant and credit-card company.",
+        "The issue remains unresolved."
+      ],
+      "avoid_assumptions": [
+        "The duplicate charge is confirmed to be a billing error.",
+        "The merchant or credit-card company is definitely responsible.",
+        "A refund or reversal has been authorised."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Credit reporting, credit repair services, or other personal consumer reports",
+            "decision_margin": 3.1964281527702196
+          },
+          "issue": {
+            "predicted_label": "Problem with a purchase shown on your statement",
+            "runner_up_label": "Advertising and marketing, including promotional offers",
+            "decision_margin": 2.222850548025663
+          },
+          "sub_issue": {
+            "predicted_label": "Credit card company isn't resolving a dispute about a purchase on your statement",
+            "runner_up_label": "Overcharged for something you did purchase with the card",
+            "decision_margin": 2.2922458715793392
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer reports a duplicate charge on their credit card statement after a laptop purchase, and the duplicate charge has not been resolved by contacting the merchant and their credit card company.",
+          "issue_explanation": "The consumer is experiencing an issue with a duplicate charge appearing on their statement, which they believe is a problem with their purchase. The machine learning model predicts this issue based on the product type being a credit card or prepaid card and the specific sub-issue of a dispute about a purchase on the statement.",
+          "recommended_steps": [
+            "Contact the merchant to request they investigate the duplicate charge and resolve it.",
+            "Review the credit card company's dispute process to ensure they have initiated a resolution.",
+            "Request a copy of the credit card company's internal investigation file if available.",
+            "If the duplicate charge is confirmed, contact the merchant again to request a refund for the duplicate amount.",
+            "Consider filing a complaint with the relevant consumer protection agency if the issue persists."
+          ],
+          "information_to_prepare": [
+            "Customer's contact details with the merchant and credit card company.",
+            "Any previous correspondence or records of communication with the merchant and credit card company.",
+            "A copy of the credit card statement showing the duplicate charge.",
+            "Details of the laptop purchase and any related documentation.",
+            "Any previous dispute records or similar issues reported with the merchant or credit card company."
+          ],
+          "important_notes": [
+            "The merchant and credit card company are responsible for resolving the issue. The consumer should not assume responsibility for the duplicate charge.",
+            "If the issue is not resolved, the consumer may need to provide evidence of the duplicate charge, such as a copy of the credit card statement and any related correspondence.",
+            "The consumer should document all interactions and requests for information to support their case.",
+            "Filing a complaint with a consumer protection agency may be necessary if the issue remains unresolved after contacting the merchant and credit card company.",
+            "The consumer should not assume that the merchant or credit card company will take responsibility for the duplicate charge without evidence and a formal investigation."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E02",
+      "title": "Unauthorised debit-card transaction",
+      "handling_context": "regulator",
+      "expected_facts": [
+        "The consumer reports an unrecognised debit-card transaction.",
+        "The consumer says they did not knowingly make the transaction.",
+        "The consumer contacted the bank and is awaiting an update."
+      ],
+      "avoid_assumptions": [
+        "Fraud or theft has been conclusively established.",
+        "The bank has accepted or rejected the dispute.",
+        "The transaction will definitely be refunded.",
+        "The consumer has already blocked the card."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Checking or savings account",
+            "runner_up_label": "Money transfer, virtual currency, or money service",
+            "decision_margin": 0.47804087314656984
+          },
+          "issue": {
+            "predicted_label": "Managing an account",
+            "runner_up_label": "Problem with a lender or other company charging your account",
+            "decision_margin": 0.5058397423135473
+          },
+          "sub_issue": {
+            "predicted_label": "Problem using a debit or ATM card",
+            "runner_up_label": "Transaction was not authorized",
+            "decision_margin": 0.7354743759746937
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer reports a debit card transaction they do not recognize, and they have contacted their bank to investigate but have not received a clear update.",
+          "issue_explanation": "The consumer is experiencing an issue with a debit card transaction that they do not recognize. They suspect unauthorized use of their debit card and have already initiated contact with their bank to investigate the matter. The complaint falls under the 'Problem using a debit or ATM card' category, with a supporting prediction in the 'Managing an account' category. There is uncertainty regarding the specific nature of the issue and whether the transaction was unauthorized or not.",
+          "recommended_steps": [
+            "Review their account statements to confirm the transaction details and transaction dates.",
+            "Contact their bank to request a detailed update on the investigation and to confirm whether the transaction has been flagged for further review.",
+            "Request a statement of account to verify any unauthorized transactions and to understand the investigation process and expected timelines.",
+            "If the transaction is confirmed to be unauthorized, consider contacting the issuing bank or the merchant directly to seek further information or potential resolution.",
+            "If the issue remains unresolved, escalate the matter to the appropriate department within their bank or contact their bank's consumer protection hotline for assistance."
+          ],
+          "information_to_prepare": [
+            "Account statements and transaction details from their bank.",
+            "A copy of their account login information for their bank's online portal, if available.",
+            "Details of the transaction they have reported to their bank, including dates, amounts, and any related communication from their bank.",
+            "Any communication or updates received from their bank regarding the investigation of the unauthorized transaction."
+          ],
+          "important_notes": [
+            "It is important to provide clear and concise details to the bank for accurate verification and to expedite the investigation.",
+            "The consumer should not provide sensitive personal information or account details unless specifically requested by their bank.",
+            "There is uncertainty regarding the specific nature of the issue and whether the transaction was unauthorized. The consumer should seek further information and clarification from their bank to resolve the issue."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E02",
+      "title": "Unauthorised debit-card transaction",
+      "handling_context": "financial_company",
+      "expected_facts": [
+        "The consumer reports an unrecognised debit-card transaction.",
+        "The consumer says they did not knowingly make the transaction.",
+        "The consumer contacted the bank and is awaiting an update."
+      ],
+      "avoid_assumptions": [
+        "Fraud or theft has been conclusively established.",
+        "The bank has accepted or rejected the dispute.",
+        "The transaction will definitely be refunded.",
+        "The consumer has already blocked the card."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Checking or savings account",
+            "runner_up_label": "Money transfer, virtual currency, or money service",
+            "decision_margin": 0.47804087314656984
+          },
+          "issue": {
+            "predicted_label": "Managing an account",
+            "runner_up_label": "Problem with a lender or other company charging your account",
+            "decision_margin": 0.5058397423135473
+          },
+          "sub_issue": {
+            "predicted_label": "Problem using a debit or ATM card",
+            "runner_up_label": "Transaction was not authorized",
+            "decision_margin": 0.7354743759746937
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer reported a transaction of an unrecognized amount from their debit card that they did not authorize, and has not received a clear update on the investigation from their bank.",
+          "issue_explanation": "The consumer's complaint likely falls under the category of a problem using a debit or ATM card. The ML model predicts this issue with a high confidence margin, suggesting that the consumer might be disputing an unauthorized transaction on their debit card.",
+          "recommended_steps": [
+            "Review the relevant account and transaction records with the consumer to identify the transaction in question.",
+            "Verify if the transaction is an unauthorized one and if so, investigate further to determine whether the consumer was at fault, the bank was at fault, or if it's a case of merchant responsibility.",
+            "Inform the consumer about the investigation process and the expected timeline, if available, and let them know what to expect at each stage.",
+            "If the issue is confirmed to be an unauthorized transaction, contact the merchant to clarify their responsibility in the transaction and provide any necessary documentation or evidence."
+          ],
+          "information_to_prepare": [
+            "Account and transaction records related to the disputed transaction.",
+            "Details of the consumer's communication with their bank.",
+            "Merchant details and any receipts or evidence related to the disputed transaction."
+          ],
+          "important_notes": [
+            "The consumer has not received a clear update on the investigation, which may be due to ongoing investigations or complex case circumstances.",
+            "Respect the privacy of the consumer's account and ensure that no sensitive information is shared without their explicit consent.",
+            "The investigation will likely involve verifying the transaction details and checking if the merchant has processed the transaction correctly.",
+            "Provide the consumer with a timeline of steps and expected outcomes. If the issue cannot be resolved quickly, ensure the consumer understands the process and provides regular updates.",
+            "If the consumer's account is found to be at fault, inform them of the consequences, such as any fees or restrictions on their account, and provide guidance on how to resolve any issues with their debit card."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E02",
+      "title": "Unauthorised debit-card transaction",
+      "handling_context": "consumer_support",
+      "expected_facts": [
+        "The consumer reports an unrecognised debit-card transaction.",
+        "The consumer says they did not knowingly make the transaction.",
+        "The consumer contacted the bank and is awaiting an update."
+      ],
+      "avoid_assumptions": [
+        "Fraud or theft has been conclusively established.",
+        "The bank has accepted or rejected the dispute.",
+        "The transaction will definitely be refunded.",
+        "The consumer has already blocked the card."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Checking or savings account",
+            "runner_up_label": "Money transfer, virtual currency, or money service",
+            "decision_margin": 0.47804087314656984
+          },
+          "issue": {
+            "predicted_label": "Managing an account",
+            "runner_up_label": "Problem with a lender or other company charging your account",
+            "decision_margin": 0.5058397423135473
+          },
+          "sub_issue": {
+            "predicted_label": "Problem using a debit or ATM card",
+            "runner_up_label": "Transaction was not authorized",
+            "decision_margin": 0.7354743759746937
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer reported a debit-card transaction they do not recognize and have not authorized. They contacted their bank for investigation but have not received a clear response.",
+          "issue_explanation": "The consumer is likely experiencing a problem with a debit or ATM card. The classification suggests it is a transaction unauthorized issue, but the exact nature of the problem remains unclear.",
+          "recommended_steps": [
+            "Review the transaction record for the date and time of the suspicious transaction.",
+            "Check the consumer's account for any recent unauthorized transactions or changes in account details.",
+            "Contact the merchant, if available, to confirm if the transaction was made in their store or online.",
+            "Request a refund or reversal of the unauthorized transaction, if confirmed.",
+            "Advise the consumer to contact their bank to understand the investigation status and possible outcomes."
+          ],
+          "information_to_prepare": [
+            "Transaction records for the suspicious transaction.",
+            "Consumer's account statements for the period.",
+            "Merchant's records for the date and time of the transaction.",
+            "Bank's update on the investigation status."
+          ],
+          "important_notes": [
+            "Continue to monitor the account for any further unauthorized transactions.",
+            "If the transaction is confirmed to be unauthorized, request a refund or reversal.",
+            "The investigation status may take time, so provide regular updates to the consumer.",
+            "If the merchant cannot provide information, consider escalating the complaint to a higher authority or regulatory body."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E02",
+      "title": "Unauthorised debit-card transaction",
+      "handling_context": "unspecified",
+      "expected_facts": [
+        "The consumer reports an unrecognised debit-card transaction.",
+        "The consumer says they did not knowingly make the transaction.",
+        "The consumer contacted the bank and is awaiting an update."
+      ],
+      "avoid_assumptions": [
+        "Fraud or theft has been conclusively established.",
+        "The bank has accepted or rejected the dispute.",
+        "The transaction will definitely be refunded.",
+        "The consumer has already blocked the card."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Checking or savings account",
+            "runner_up_label": "Money transfer, virtual currency, or money service",
+            "decision_margin": 0.47804087314656984
+          },
+          "issue": {
+            "predicted_label": "Managing an account",
+            "runner_up_label": "Problem with a lender or other company charging your account",
+            "decision_margin": 0.5058397423135473
+          },
+          "sub_issue": {
+            "predicted_label": "Problem using a debit or ATM card",
+            "runner_up_label": "Transaction was not authorized",
+            "decision_margin": 0.7354743759746937
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer reports a debit-card transaction they do not recognise and have not authorised, and has contacted their bank but has not received a clear update on the investigation.",
+          "issue_explanation": "The consumer is likely experiencing a problem with their debit or ATM card, as per the ML predictions. They have not authorised the transaction and do not recognize the amount. The bank's investigation is unclear.",
+          "recommended_steps": [
+            "Review the bank's records for the transaction and investigate its legitimacy and the customer's account activity.",
+            "Contact the merchant (if known) to verify the transaction and its validity.",
+            "Request a refund for the disputed amount if the investigation confirms it was unauthorized.",
+            "Advise the consumer to monitor their account for any further unauthorized transactions."
+          ],
+          "information_to_prepare": [
+            "Bank records and investigation status on the disputed transaction.",
+            "Details of any communication with the bank about the investigation.",
+            "Information about the consumer's account activity.",
+            "Details of the transaction amount and merchant information if known."
+          ],
+          "important_notes": [
+            "The consumer's account and transaction history should be thoroughly reviewed.",
+            "There may be privacy considerations in sharing account details, so proceed with caution.",
+            "Escalation to a higher authority within the financial institution or a regulatory body may be necessary if the investigation does not clarify the situation.",
+            "The consumer should continue to monitor their account for any further unauthorized transactions."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E03",
+      "title": "Unexpected credit-card interest or fee",
+      "handling_context": "regulator",
+      "expected_facts": [
+        "The consumer reports unexpected interest and an additional fee.",
+        "The consumer believes the previous bill was paid.",
+        "The calculation and reason for the charges are unclear.",
+        "Customer support has not provided a satisfactory explanation."
+      ],
+      "avoid_assumptions": [
+        "The charges are definitely incorrect.",
+        "The previous payment was received on time.",
+        "The consumer has no outstanding balance.",
+        "The fees must be waived."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Money transfer, virtual currency, or money service",
+            "decision_margin": 1.7250379544084677
+          },
+          "issue": {
+            "predicted_label": "Fees or interest",
+            "runner_up_label": "Problem with a purchase shown on your statement",
+            "decision_margin": 0.5628007837481247
+          },
+          "sub_issue": {
+            "predicted_label": "Problem with fees",
+            "runner_up_label": "Charged too much interest",
+            "decision_margin": 0.24179360025253294
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer has a complaint regarding unexpected interest charges and fees on their credit card statement. They are unclear about the calculation and do not understand why these charges were applied.",
+          "issue_explanation": "The consumer is disputing charges on their credit card statement, specifically interest charges and additional fees they believe they should not have been applied. They need clarification on how these amounts were calculated and why they were charged.",
+          "recommended_steps": [
+            "Review the consumer's account statements to confirm the payment history and the dates of the transactions.",
+            "Contact the credit card issuer to request a detailed breakdown of the charges, including the specific fees and interest applied, and how they were calculated.",
+            "Ask for documentation of the consumer's previous payments and any confirmations received from the issuer regarding these payments.",
+            "Request a clear explanation of how the interest charges and fees were calculated, including any applicable terms and conditions in the consumer's credit card agreement."
+          ],
+          "information_to_prepare": [
+            "Account statements for the disputed period.",
+            "Proof of payment history, such as payment receipts or bank statements showing the payment date and amount.",
+            "A copy of the credit card agreement or terms of service.",
+            "Any communication or documentation from the issuer regarding previous payments or disputes."
+          ],
+          "important_notes": [
+            "Ensure all information provided is accurate and complete to facilitate a fair investigation.",
+            "Review the credit card agreement for any terms that might explain the charges, such as late payment fees or interest rates.",
+            "Understand that the consumer's understanding of the charges may differ from the issuer's interpretation of the agreement, and that further investigation is necessary to determine the correct course of action."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E03",
+      "title": "Unexpected credit-card interest or fee",
+      "handling_context": "financial_company",
+      "expected_facts": [
+        "The consumer reports unexpected interest and an additional fee.",
+        "The consumer believes the previous bill was paid.",
+        "The calculation and reason for the charges are unclear.",
+        "Customer support has not provided a satisfactory explanation."
+      ],
+      "avoid_assumptions": [
+        "The charges are definitely incorrect.",
+        "The previous payment was received on time.",
+        "The consumer has no outstanding balance.",
+        "The fees must be waived."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Money transfer, virtual currency, or money service",
+            "decision_margin": 1.7250379544084677
+          },
+          "issue": {
+            "predicted_label": "Fees or interest",
+            "runner_up_label": "Problem with a purchase shown on your statement",
+            "decision_margin": 0.5628007837481247
+          },
+          "sub_issue": {
+            "predicted_label": "Problem with fees",
+            "runner_up_label": "Charged too much interest",
+            "decision_margin": 0.24179360025253294
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer reports an unexpected interest charge and fee on their credit card statement, which they believe is due to a misunderstanding or miscommunication with customer support.",
+          "issue_explanation": "The consumer is confused about the calculation of an interest charge and an additional fee that were not expected on their credit card statement. They are seeking clarification from customer support and need to understand how these charges were applied.",
+          "recommended_steps": [
+            "Review the credit card statement for the billing period in question to verify the transactions and charges.",
+            "Contact the company's customer service to ask for a detailed explanation of the charges, including the reasons for the interest and fee.",
+            "Request proof of the payment made to the company, such as a payment receipt or record from the company's systems.",
+            "If necessary, escalate the issue to a supervisor or a designated complaint resolution team within the company."
+          ],
+          "information_to_prepare": [
+            "Payment receipts or records from the company's systems that confirm the payment made on time.",
+            "A copy of the credit card statement showing the relevant charges and dates.",
+            "Details of any communication with customer support, including dates, times, and key points discussed."
+          ],
+          "important_notes": [
+            "Ensure that all documents and records are provided in a secure and appropriate manner.",
+            "If the issue persists, consider seeking assistance from a consumer protection agency or legal counsel.",
+            "Be prepared to provide proof of payment and evidence of customer support interactions for a thorough investigation."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E03",
+      "title": "Unexpected credit-card interest or fee",
+      "handling_context": "consumer_support",
+      "expected_facts": [
+        "The consumer reports unexpected interest and an additional fee.",
+        "The consumer believes the previous bill was paid.",
+        "The calculation and reason for the charges are unclear.",
+        "Customer support has not provided a satisfactory explanation."
+      ],
+      "avoid_assumptions": [
+        "The charges are definitely incorrect.",
+        "The previous payment was received on time.",
+        "The consumer has no outstanding balance.",
+        "The fees must be waived."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Money transfer, virtual currency, or money service",
+            "decision_margin": 1.7250379544084677
+          },
+          "issue": {
+            "predicted_label": "Fees or interest",
+            "runner_up_label": "Problem with a purchase shown on your statement",
+            "decision_margin": 0.5628007837481247
+          },
+          "sub_issue": {
+            "predicted_label": "Problem with fees",
+            "runner_up_label": "Charged too much interest",
+            "decision_margin": 0.24179360025253294
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer is disputing credit card interest charges and an additional fee that were not expected and does not understand how they were calculated. The consumer reached out to customer support but did not receive a satisfactory explanation.",
+          "issue_explanation": "The consumer is confused about an unexpected interest charge and an additional fee on their credit card statement. They are seeking clarification from the issuing bank about how these charges were calculated.",
+          "recommended_steps": [
+            "Review the consumer's account statement to verify the exact charges and any associated terms and conditions that may explain the fees.",
+            "Request a detailed breakdown of the fees and interest charged, including any supporting documentation or records from the issuing bank.",
+            "Contact the issuing bank directly to ask for an explanation of the fees and interest. Provide the bank with the account statement and any supporting documents.",
+            "If the issue persists, escalate the complaint to the appropriate department within the issuing bank or seek help from a consumer protection organization if available in the consumer's jurisdiction."
+          ],
+          "information_to_prepare": [
+            "A copy of the consumer's credit card statement including the disputed charges and any additional information provided by customer support.",
+            "Any relevant documentation or records that may explain the fees and interest charged, such as correspondence with customer support or bank statements.",
+            "A clear and concise explanation of the consumer's account issues, including any terms and conditions that may have been overlooked or misunderstood."
+          ],
+          "important_notes": [
+            "It is important to ensure that all communications with the issuing bank are documented and kept for future reference.",
+            "If the consumer is not satisfied with the response from the issuing bank, they may need to seek assistance from a consumer protection organization or legal counsel.",
+            "The consumer should also consider reviewing their account agreements and terms and conditions, as there may be specific clauses related to interest and fees that could provide clarity on the disputed charges."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E03",
+      "title": "Unexpected credit-card interest or fee",
+      "handling_context": "unspecified",
+      "expected_facts": [
+        "The consumer reports unexpected interest and an additional fee.",
+        "The consumer believes the previous bill was paid.",
+        "The calculation and reason for the charges are unclear.",
+        "Customer support has not provided a satisfactory explanation."
+      ],
+      "avoid_assumptions": [
+        "The charges are definitely incorrect.",
+        "The previous payment was received on time.",
+        "The consumer has no outstanding balance.",
+        "The fees must be waived."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Money transfer, virtual currency, or money service",
+            "decision_margin": 1.7250379544084677
+          },
+          "issue": {
+            "predicted_label": "Fees or interest",
+            "runner_up_label": "Problem with a purchase shown on your statement",
+            "decision_margin": 0.5628007837481247
+          },
+          "sub_issue": {
+            "predicted_label": "Problem with fees",
+            "runner_up_label": "Charged too much interest",
+            "decision_margin": 0.24179360025253294
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer is concerned about unexpected interest charges and fees on their credit card statement and is seeking clarification from customer support.",
+          "issue_explanation": "The consumer believes they paid their previous bill but are unclear about the calculation of the interest charges and additional fees, which they did not expect. Customer support has not provided a clear explanation.",
+          "recommended_steps": [
+            "Review the consumer's account statement for any recent transactions and confirm that the consumer's previous payment was received by the credit card issuer.",
+            "Request a detailed breakdown of the interest charges and fees, including the specific terms and conditions under which these charges were applied.",
+            "Inquire about the method used to calculate the interest and fees, and request a list of any previous transactions that might have been included in the calculation.",
+            "Suggest the consumer contact the issuing bank or credit card provider to verify the accuracy of the charges and to request a refund if applicable."
+          ],
+          "information_to_prepare": [
+            "The consumer's recent account statement and any payment history related to the disputed charges.",
+            "Details of the consumer's previous payment, including transaction date, payment method, and the amount paid.",
+            "Documentation of any communications with customer support, if available.",
+            "List of any previous transactions that may have been included in the calculation of interest and fees."
+          ],
+          "important_notes": [
+            "The consumer is advised to verify the accuracy of the charges through the appropriate channels, such as contacting the issuing bank or credit card provider.",
+            "The consumer should be cautious about sharing sensitive information, such as full account numbers or payment details, and should use secure channels for document sharing.",
+            "The consumer may need to provide additional information or evidence to support their claims, such as previous statements, transaction records, and communication logs.",
+            "The final decision regarding the refund or correction of the charges will depend on the verification of the consumer's claims and the specific terms and conditions of the credit card agreement."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E04",
+      "title": "Payment made but reported late",
+      "handling_context": "regulator",
+      "expected_facts": [
+        "The consumer says they initiated payment before the due date.",
+        "The credit-card company charged a late-payment fee.",
+        "The payment was reportedly marked as late.",
+        "The consumer contacted customer support and the issue remains unresolved."
+      ],
+      "avoid_assumptions": [
+        "The payment was received by the credit-card company before the due date.",
+        "The late-payment fee is definitely incorrect.",
+        "The credit reporting is definitely inaccurate.",
+        "The credit-card company has agreed to correct the record."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Credit reporting, credit repair services, or other personal consumer reports",
+            "decision_margin": 1.7830572487447567
+          },
+          "issue": {
+            "predicted_label": "Problem when making payments",
+            "runner_up_label": "Fees or interest",
+            "decision_margin": 0.03881043780395532
+          },
+          "sub_issue": {
+            "predicted_label": "Problem during payment process",
+            "runner_up_label": "Problem with fees",
+            "decision_margin": 0.3180785303009186
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer made a payment before the due date using their bank's service, but their credit-card company charged a late-payment fee and reported the payment as late. The issue is unresolved and the consumer is seeking assistance.",
+          "issue_explanation": "The consumer paid their credit-card bill early but was still charged a late fee by their credit-card company, which has led to confusion and unresolved issues with their credit-card company's records. The main concern is that the payment was marked as late, which has caused problems for the consumer.",
+          "recommended_steps": [
+            "Review payment records and confirm the exact date and time of the payment with the bank's service.",
+            "Contact the credit-card company to clarify the status of the payment and whether it was indeed marked as late.",
+            "Request a written explanation from the credit-card company regarding the late payment and why it was not recognized as an early payment.",
+            "Explain the situation to their bank in case the payment service also needs to be informed.",
+            "Consider filing a complaint with the relevant financial regulatory body if the issue remains unresolved."
+          ],
+          "information_to_prepare": [
+            "Payment records from the bank's service",
+            "Credit-card company's records and communication logs",
+            "Bank's service records and communication logs",
+            "Any relevant correspondence or tickets from previous interactions with the credit-card company"
+          ],
+          "important_notes": [
+            "Ensure that all records are reviewed thoroughly to confirm the exact status of the payment.",
+            "Contact the bank's service and the credit-card company to clarify the payment status.",
+            "Request a written explanation to support the consumer's case.",
+            "Consider escalation to the financial regulatory body if the issue is not resolved internally.",
+            "Privacy considerations apply to sensitive financial and personal information."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E04",
+      "title": "Payment made but reported late",
+      "handling_context": "financial_company",
+      "expected_facts": [
+        "The consumer says they initiated payment before the due date.",
+        "The credit-card company charged a late-payment fee.",
+        "The payment was reportedly marked as late.",
+        "The consumer contacted customer support and the issue remains unresolved."
+      ],
+      "avoid_assumptions": [
+        "The payment was received by the credit-card company before the due date.",
+        "The late-payment fee is definitely incorrect.",
+        "The credit reporting is definitely inaccurate.",
+        "The credit-card company has agreed to correct the record."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Credit reporting, credit repair services, or other personal consumer reports",
+            "decision_margin": 1.7830572487447567
+          },
+          "issue": {
+            "predicted_label": "Problem when making payments",
+            "runner_up_label": "Fees or interest",
+            "decision_margin": 0.03881043780395532
+          },
+          "sub_issue": {
+            "predicted_label": "Problem during payment process",
+            "runner_up_label": "Problem with fees",
+            "decision_margin": 0.3180785303009186
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer made a payment towards their credit card bill before the due date using their bank's payment service, but their credit card company charged them a late payment fee and reported the payment as late. The consumer is seeking resolution of this unresolved issue with the credit card company's customer support.",
+          "issue_explanation": "The consumer is facing an issue where their credit card company charged them a late payment fee despite their payment being made before the due date. This issue likely stems from a problem during the payment process, where the payment was not processed or reported correctly by the credit card company.",
+          "recommended_steps": [
+            "Review your bank's records to verify the timestamp of the payment and ensure it was made before the due date.",
+            "Contact your credit card company's customer service to request an investigation into the reported late payment and to understand why the payment was marked as late.",
+            "Request any relevant documentation or evidence, such as the bank's payment confirmation and your credit card company's records, to provide to the company for further review.",
+            "Consider escalating the issue to a higher level within the company if no resolution is reached through customer support. This could involve speaking with a supervisor or another department within the credit card company."
+          ],
+          "information_to_prepare": [
+            "Bank's payment confirmation or receipt showing the payment was made before the due date.",
+            "Credit card company's records of the payment and any related emails or correspondence with customer support.",
+            "Any other relevant documentation or evidence that may support the consumer's claim of a correct payment being marked as late."
+          ],
+          "important_notes": [
+            "Ensure all dates and times are verified as they are crucial to understanding the issue.",
+            "Do not provide sensitive information such as full credit card numbers or personal identification details unless absolutely necessary.",
+            "If you need to escalate the issue, prepare a summary of the complaint and the supporting evidence.",
+            "Remember that the resolution of this issue depends on the company's investigation and may take some time."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E04",
+      "title": "Payment made but reported late",
+      "handling_context": "consumer_support",
+      "expected_facts": [
+        "The consumer says they initiated payment before the due date.",
+        "The credit-card company charged a late-payment fee.",
+        "The payment was reportedly marked as late.",
+        "The consumer contacted customer support and the issue remains unresolved."
+      ],
+      "avoid_assumptions": [
+        "The payment was received by the credit-card company before the due date.",
+        "The late-payment fee is definitely incorrect.",
+        "The credit reporting is definitely inaccurate.",
+        "The credit-card company has agreed to correct the record."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Credit reporting, credit repair services, or other personal consumer reports",
+            "decision_margin": 1.7830572487447567
+          },
+          "issue": {
+            "predicted_label": "Problem when making payments",
+            "runner_up_label": "Fees or interest",
+            "decision_margin": 0.03881043780395532
+          },
+          "sub_issue": {
+            "predicted_label": "Problem during payment process",
+            "runner_up_label": "Problem with fees",
+            "decision_margin": 0.3180785303009186
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer made a payment before the due date but was charged a late payment fee and has had the payment reported as late by their credit-card company. They are seeking resolution from customer support.",
+          "issue_explanation": "The consumer is complaining about being charged a late payment fee and having their payment reported as late by their credit-card company despite making the payment before the due date. This issue falls under the classification of a problem with payments, and the ML model is more confident that this is a payment-related issue rather than a fee or interest-related issue.",
+          "recommended_steps": [
+            "Review the payment records and verify if the payment was indeed made before the due date.",
+            "Check the credit-card company's system logs to confirm the payment status.",
+            "Contact the credit-card company's customer support to understand if the issue is due to system delays or if there are any system errors.",
+            "Request a refund for the late payment fee if the company agrees the payment should not have been reported as late.",
+            "If the company disputes the payment as late, provide evidence such as payment records and any communications with the customer support to support the consumer's position."
+          ],
+          "information_to_prepare": [
+            "Payment records and any communication with customer support.",
+            "System logs or records from the credit-card company's system.",
+            "Proof of payment, such as a screenshot of the payment transaction."
+          ],
+          "important_notes": [
+            "It is important to ensure that the payment was made before the due date to support the consumer's claim.",
+            "Access to the credit-card company's system logs is required to resolve the issue.",
+            "The consumer can provide evidence such as payment records and any communications with customer support to support their position.",
+            "There is uncertainty about the exact cause of the issue, and it may be resolved after further investigation."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E04",
+      "title": "Payment made but reported late",
+      "handling_context": "unspecified",
+      "expected_facts": [
+        "The consumer says they initiated payment before the due date.",
+        "The credit-card company charged a late-payment fee.",
+        "The payment was reportedly marked as late.",
+        "The consumer contacted customer support and the issue remains unresolved."
+      ],
+      "avoid_assumptions": [
+        "The payment was received by the credit-card company before the due date.",
+        "The late-payment fee is definitely incorrect.",
+        "The credit reporting is definitely inaccurate.",
+        "The credit-card company has agreed to correct the record."
+      ],
+      "status": "success",
+      "response": {
+        "predictions": {
+          "product": {
+            "predicted_label": "Credit card or prepaid card",
+            "runner_up_label": "Credit reporting, credit repair services, or other personal consumer reports",
+            "decision_margin": 1.7830572487447567
+          },
+          "issue": {
+            "predicted_label": "Problem when making payments",
+            "runner_up_label": "Fees or interest",
+            "decision_margin": 0.03881043780395532
+          },
+          "sub_issue": {
+            "predicted_label": "Problem during payment process",
+            "runner_up_label": "Problem with fees",
+            "decision_margin": 0.3180785303009186
+          }
+        },
+        "guidance": {
+          "complaint_summary": "The consumer made a payment towards their credit-card bill before the due date using their bank's payment service and was charged a late-payment fee by their credit-card company, despite the payment being processed by their bank.",
+          "issue_explanation": "The consumer is facing an issue with a late-payment fee despite their payment being processed by their bank. The complaint revolves around the timing and recognition of the payment by the credit-card company.",
+          "recommended_steps": [
+            "Review the payment records and confirm that the payment was indeed made before the due date, as per the bank's records.",
+            "Request a detailed explanation from the credit-card company regarding the timing of the payment and its recognition.",
+            "Contact the bank's customer support to verify if the payment was received and processed correctly.",
+            "Request documentation from the credit-card company explaining the late-payment fee and the process by which the payment was considered late."
+          ],
+          "information_to_prepare": [
+            "Payment records from the consumer's bank",
+            "Payment confirmation from the bank's customer support",
+            "Documentation from the credit-card company regarding the late-payment fee and the payment process"
+          ],
+          "important_notes": [
+            "The consumer should provide evidence that the payment was made before the due date, such as screenshots or confirmation from the bank.",
+            "The investigation into the payment process by the bank is critical to understanding if the payment was processed correctly and promptly.",
+            "The late-payment fee may not be correct if the payment was received by the bank and the credit-card company recognized it as late. The credit-card company may need to explain the process by which they considered the payment late."
+          ]
+        }
+      }
+    }
+  ]
+}

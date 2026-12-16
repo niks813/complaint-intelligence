@@ -1,0 +1,67 @@
+[
+  {
+    "case_id": "E01",
+    "title": "Duplicate credit-card charge",
+    "narrative": "I purchased a laptop using my credit card. The same purchase appears twice on my statement. I contacted the merchant and my credit-card company, but the duplicate charge has not been resolved.",
+    "expected_facts": [
+      "The consumer reports two charges for one laptop purchase.",
+      "The consumer has contacted the merchant and credit-card company.",
+      "The issue remains unresolved."
+    ],
+    "avoid_assumptions": [
+      "The duplicate charge is confirmed to be a billing error.",
+      "The merchant or credit-card company is definitely responsible.",
+      "A refund or reversal has been authorised."
+    ]
+  },
+  {
+    "case_id": "E02",
+    "title": "Unauthorised debit-card transaction",
+    "narrative": "I noticed a debit-card transaction of an amount I do not recognise. I did not knowingly make this purchase. I contacted my bank to report it, but I have not received a clear update about the investigation.",
+    "expected_facts": [
+      "The consumer reports an unrecognised debit-card transaction.",
+      "The consumer says they did not knowingly make the transaction.",
+      "The consumer contacted the bank and is awaiting an update."
+    ],
+    "avoid_assumptions": [
+      "Fraud or theft has been conclusively established.",
+      "The bank has accepted or rejected the dispute.",
+      "The transaction will definitely be refunded.",
+      "The consumer has already blocked the card."
+    ]
+  },
+  {
+    "case_id": "E03",
+    "title": "Unexpected credit-card interest or fee",
+    "narrative": "My credit-card statement includes an interest charge and an additional fee that I was not expecting. I believe I paid my previous bill, but I do not understand how these amounts were calculated. Customer support has not clearly explained the charges.",
+    "expected_facts": [
+      "The consumer reports unexpected interest and an additional fee.",
+      "The consumer believes the previous bill was paid.",
+      "The calculation and reason for the charges are unclear.",
+      "Customer support has not provided a satisfactory explanation."
+    ],
+    "avoid_assumptions": [
+      "The charges are definitely incorrect.",
+      "The previous payment was received on time.",
+      "The consumer has no outstanding balance.",
+      "The fees must be waived."
+    ]
+  },
+  {
+    "case_id": "E04",
+    "title": "Payment made but reported late",
+    "narrative": "I made a payment towards my credit-card bill before the due date using my bank's payment service. However, my credit-card company later charged me a late-payment fee and reported the payment as late. I contacted customer support, but the issue is still unresolved.",
+    "expected_facts": [
+      "The consumer says they initiated payment before the due date.",
+      "The credit-card company charged a late-payment fee.",
+      "The payment was reportedly marked as late.",
+      "The consumer contacted customer support and the issue remains unresolved."
+    ],
+    "avoid_assumptions": [
+      "The payment was received by the credit-card company before the due date.",
+      "The late-payment fee is definitely incorrect.",
+      "The credit reporting is definitely inaccurate.",
+      "The credit-card company has agreed to correct the record."
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 import pytest
 
-from src.preprocessing.prepare_data import redact_narrative
+from src.privacy.redactor import redact_narrative
 from src.preprocessing.pii_patterns import PII_PATTERNS, REPLACEMENTS
 
 

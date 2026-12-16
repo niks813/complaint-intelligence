@@ -91,6 +91,19 @@ The retained columns are:
 Complaint ID and ZIP code are excluded.
 
 **Output:** `data/processed/complaints_cleaned.csv`
+
+### Pre-existing Masking in Complaint Narratives
+
+The CFPB complaint narratives contain numerous masking patterns, including repeated X characters (e.g., XXXX, XX/XX/(year)) and asterisk sequences. An inspection of the 439,860 cleaned narratives found:
+
+- 353,705 narratives containing standalone sequences of two or more X characters (80.41%).
+- 208,649 narratives containing masked date-like sequences (47.44%).
+- 2,736 narratives containing repeated asterisk sequences (0.62%).
+
+These categories may overlap. The patterns indicate widespread pre-existing masking in the published dataset, but they do not establish the exact information removed or the completeness of the source-level privacy process.
+
+Existing masking placeholders are preserved during project-level preprocessing rather than replaced with additional redaction tokens.
+
 ### Preliminary PII Redaction
 
 The project applies selected regular-expression patterns to complaint narratives to identify and replace:

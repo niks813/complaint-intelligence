@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -22,6 +24,20 @@ class ComplaintRequest(BaseModel):
             raise ValueError("Complaint narrative cannot be empty.")
 
         return value
+
+
+class ComplaintAssistanceRequest(ComplaintRequest):
+    """Request schema for context-aware complaint assistance."""
+
+    handling_context: Literal[
+        "regulator",
+        "financial_company",
+        "consumer_support",
+        "unspecified",
+    ] = Field(
+        default="unspecified",
+        description="Organisation context for generating complaint guidance.",
+    )
 
 
 class TargetPrediction(BaseModel):

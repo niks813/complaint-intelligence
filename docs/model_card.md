@@ -218,14 +218,15 @@ The raw dataset, processed datasets, and trained model artifacts are excluded fr
 ## 10. Development Status
 
 The three classification models have been trained and evaluated, and an inference interface has been implemented and tested.
+
+An LLM-based complaint assistance component has also been developed, supporting four handling contexts: Regulator, Financial Company, Consumer Support, and Unspecified. Its structured responses are validated using Pydantic, and an initial qualitative evaluation has been conducted using synthetic complaint scenarios.
+
 The broader Consumer Complaint Intelligence and Resolution Assistant remains under development.
 
 Future work may include:
 
-- Improving classification performance, especially for Issue and Sub-issue.
-- Strengthening privacy protections.
-- Further evaluating decision-score-based human-review strategies.
-- Building a source-grounded complaint resolution assistant.
+- Improving factual consistency and context-specific LLM guidance.
+- Developing a source-grounded complaint resolution assistant.
 - Evaluating the complete system before considering deployment.
 
-The current models are research and portfolio prototypes, not production-validated financial decision systems.
+The classification models and LLM assistance component are research and portfolio prototypes, not production-validated financial decision systems. The LLM evaluation is preliminary and does not establish real-world reliability or safety.

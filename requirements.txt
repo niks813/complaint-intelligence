@@ -25,3 +25,7 @@ uvicorn==0.56.0
 # API testing
 httpx==0.28.1
 httpx2==2.18.1
+
+# LLM
+openai==3.69.1
+python-dotenv==1.2.4

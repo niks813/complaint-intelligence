@@ -1,7 +1,8 @@
 # AI-Powered Consumer Complaint Intelligence & Resolution Assistant
 
-An NLP and machine learning project that transforms consumer financial complaint narratives into structured classifications.
-The project currently includes three independently trained classification models and a unified inference interface. The broader complaint assistance system is planned future work.
+An NLP and machine learning project that transforms consumer financial complaint narratives into structured classifications and AI-generated complaint guidance.
+
+The project combines three independently trained classification models with a unified inference interface, a FastAPI service, and an LLM-based assistance component supporting multiple handling contexts.
 
 ## Overview
 
@@ -13,11 +14,14 @@ This project uses Natural Language Processing (NLP) and Machine Learning to clas
 - **Issue:** The primary problem described in the complaint.
 - **Sub-issue:** A more specific category of the problem.
 
-The longer-term goal is to build on these classification capabilities to support complaint understanding, human review, summarization, and resolution guidance.
+An LLM-based assistance component builds on these classifications to generate structured complaint summaries, issue explanations, recommended steps, and relevant information to prepare.
+The system supports four handling contexts: Regulator, Financial Company, Consumer Support, and Unspecified.
+
+The project is designed as a research and portfolio prototype demonstrating NLP, machine learning, API development, and LLM integration.
 
 ## Current Status
 
-Classification models and unified inference implemented
+Implemented Classification, inference, FastAPI and LLM assistance
 
 ### Completed
 
@@ -28,14 +32,19 @@ Classification models and unified inference implemented
 - TF-IDF-based model experiments and evaluation.
 - Prediction-margin analysis for preliminary human-review assessment.
 - Unified inference interface integrating all three classifiers.
-- Automated tests, with all 17 tests passing.
+- FastAPI endpoints for classification and complaint assistance.
+- Provider-independent LLM integration supporting local and hosted providers.
+- Context-aware structured complaint guidance.
+- Pydantic validation of structured LLM responses.
+- Automated tests covering classification, API, and LLM components.
+- Initial qualitative LLM evaluation using synthetic complaint scenarios.
 
 ### Planned
 
-- Validation-informed human-review routing.
-- Complaint summarization and source-grounded support recommendations.
-- Integrated application development and deployment.
-- Further privacy and model-reliability improvements.
+- Retrieval-augmented generation (RAG) using authoritative consumer protection resources.
+- Source-grounded recommendations with references that allow users to verify the information.
+- Further evaluation of LLM response quality, factual consistency, and context suitability.
+- Evaluation of the integrated system and its limitations before considering deployment.
 
 ### Model Performance
 
@@ -72,29 +81,7 @@ For the complete dataset description, preparation methodology, validation result
 
 Exploratory Data Analysis was performed to understand the structure, distribution, and characteristics of the historical CFPB complaint dataset before model development.
 
-### EDA Visualizations
-
-**1. Top Financial Products**
-
-![Top Financial Products](reports/figures/top_products.png)
-
-**2. Top Complaint Issues**
-
-![Top Complaint Issues](reports/figures/top_issues.png)
-
-**3. Top Complaint Sub-issues**
-
-![Top Complaint Sub-issues](reports/figures/top_sub_issues.png)
-
-**4. Complaint Narrative Length Distribution**
-
-![Complaint Narrative Lengths](reports/figures/narrative_lengths.png)
-
-**5. Monthly Complaint Distribution**
-
-![Monthly Complaint Distribution](reports/figures/monthly_complaints.png)
-
-EDA scripts are organized under `scripts/eda/`.
+EDA scripts are organised uneder `scripts/eda/`
 
 ## Getting Started
 
@@ -108,6 +95,8 @@ cd complaint-intelligence
 - Python 3.14.x (development and testing environment)
 - Git
 - pip
+- Ollama (required for local LLM inference)
+- OpenAI (required for hosted LLM inference)
 
 ### 3. Create a virtual environment
 ```
@@ -132,7 +121,9 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
-The project uses Pandas, NumPy, Scikit-learn, SciPy, Matplotlib, Seaborn, Joblib, Jupyter, and pytest. Exact package versions are listed in requirements.txt.
+The project uses Pandas, NumPy, Scikit-learn, SciPy, Matplotlib, Seaborn, Joblib, FastAPI, Pydantic, HTTPX, OpenAI, python-dotenv, Jupyter, and pytest. Exact package versions are listed in requirements.txt.
+
+The LLM component supports local inference through Ollama and hosted inference through the OpenAI API. Ollama and its selected model must be installed separately when using the local provider.
 
 ### 5. Download the dataset
 
@@ -165,6 +156,21 @@ The resulting datasets are stored under `data/processed/`.
 
 Model training, experimentation, and evaluation scripts are organized under `scripts/modeling/`. Refer to the [Model Card](/docs/model_card.md) for the selected model configurations and evaluation results.
 
+### 7. Run the API
+
+Start the FastAPI application from the repository root:
+```
+python -m uvicorn src.api.main:app --reload
+```
+The interactive API documentation is available at:
+```
+http://127.0.0.1:8000/docs
+```
+The API provides health and readiness checks, complaint classification, and LLM-based complaint assistance.
+The LLM provider and model configuration are managed through environment variables. Refer to `.env.example` for the available configuration options. Keep API credentials and other secrets in .env, which must not be committed.
+
+For local LLM inference, start Ollama and ensure the configured model is available before using the assistance endpoint. Refer to [API Guide](docs/api_guide.md) for detailed setup instructions, provider configuration, endpoint usage, and troubleshooting.
+
 ## Repository Documentation
 
 | **Document** | **Description** |
@@ -172,13 +178,19 @@ Model training, experimentation, and evaluation scripts are organized under `scr
 | [Dataset Documentation](/docs/dataset.md) | Dataset source, preparation, validation, filtering, and splits |
 | [Model Card](/docs/model_card.md) | Model configurations, evaluation, intended use, and limitations |
 | [System Architecture](docs/system_architecture.md) | Project components, their responsibilities, and how data flows through the system |
+| [LLM Response Evaluation](/docs/llm_response_evaluation.md) | Evaluation methodology, prompt comparisons, findings, and limitation |
+| [API Guide](docs/api_guide.md) | Environment configuration, execution workflow, API endpoints, and troubleshooting |
 
 ## Privacy and Responsible Use
 
 The preprocessing pipeline applies preliminary regex-based redaction to selected patterns, including email addresses, US-style phone numbers, SSN-like patterns, and long numeric sequences.
 This is not comprehensive anonymization and does not guarantee removal of all personally identifiable information.
-The classifiers are experimental portfolio models. Their predictions should be treated as suggestions, not verified facts or decisions. They are not intended to provide financial or legal advice or replace qualified human review.
-Raw and processed datasets, trained model artifacts, and prediction output files are excluded from Git version control.
+
+he LLM component generates structured complaint guidance based on the supplied narrative and classification results. Its responses may contain inaccuracies, unsupported assumptions, or inappropriate recommendations. The current implementation does not independently verify generated guidance against authoritative external sources.
+
+The classifiers produce predictions that should be treated as suggestions, not verified facts or decisions. The system is an experimental portfolio prototype, not a production-validated financial decision system. It does not replace qualified human review or provide professional financial or legal advice.
+
+Raw and processed datasets, trained model artifacts, prediction output files, and environment secrets are excluded from Git version control.
 
 ## Technology Stack
 
@@ -190,7 +202,11 @@ Raw and processed datasets, trained model artifacts, and prediction output files
 | Natural Language Processing | TF-IDF, text preprocessing |
 | Data Visualization | Matplotlib, Seaborn |
 | Model Persistence | Joblib |
-| Notebook Environment | Jupyter, ipykernel |
+| API Framework | FastAPI, Uvicorn |
+| Data Validation | Pydantic |
+| LLM Integration | OpenAI API, Ollama |
+| HTTP Client | HTTPX |
+| Configuration | python-dotenv |
 | Testing | pytest |
 | Development Environment | VS Code |
 | Version Control | Git and GitHub |
@@ -213,10 +229,14 @@ complaint-intelligence/
 │   └── reporting/
 │
 ├── src/
+│   ├── api/
 │   ├── inference/
-│   └── preprocessing/
+│   ├── llm/
+│   ├── preprocessing/
+│   └── privacy/
 │
 ├── tests/
+├── .env.example
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -225,11 +245,11 @@ Raw data, processed data, and trained model artifacts are generated locally and 
 
 ## Future Direction
 
-The next development phase will focus on:
+Future development will focus on:
 
-1. Building a human-review workflow for uncertain predictions.
-2. Improving Issue and Sub-issue classification reliability.
-3. Exploring complaint summarization and source-grounded resolution assistance.
-4. Integrating the components into an application.
-5. Strengthening privacy safeguards and evaluating deployment requirements.
-6. The project is being developed incrementally, with emphasis on reproducibility, transparent evaluation, and responsible use of machine learning.
+1. Exploring retrieval-augmented generation (RAG) using authoritative consumer protection resources.
+2. Developing source-grounded complaint guidance with verifiable references.
+3. Further evaluating LLM response quality, factual consistency, and context suitability.
+4. Assessing the complete system's limitations and suitability for potential deployment.
+
+The project is being developed incrementally, with emphasis on reproducibility, transparent evaluation, modular architecture, and responsible use of machine learning and language models.

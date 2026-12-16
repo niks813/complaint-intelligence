@@ -1,10 +1,9 @@
-import re
 import zipfile
 from pathlib import Path
 
 import pandas as pd
 
-from src.preprocessing.pii_patterns import PII_PATTERNS, REPLACEMENTS
+from src.privacy.redactor import redact_narrative
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -32,28 +31,6 @@ KEEP_COLUMNS = [
 ]
 
 
-def redact_narrative(text):
-    """
-    Redact common PII patterns from a complaint narrative.
-
-    This is not comprehensive PII detection.
-    """
-    replacement_counts = {
-        key: 0 for key in PII_PATTERNS
-    }
-
-    for key, pattern in PII_PATTERNS.items():
-        text, count = pattern.subn(
-            REPLACEMENTS[key],
-            text,
-        )
-        replacement_counts[key] += count
-
-    text = re.sub(r"\s+", " ", text).strip()
-
-    return text, replacement_counts
-
-
 def main():
     if not ZIP_PATH.exists():
         raise FileNotFoundError(
@@ -76,7 +53,10 @@ def main():
     retained_rows = 0
 
     redaction_counts = {
-        key: 0 for key in PII_PATTERNS
+        "email": 0,
+        "ssn": 0,
+        "phone": 0,
+        "long_number": 0,
     }
 
     try:
@@ -115,10 +95,7 @@ def main():
                     if chunk.empty:
                         continue
 
-                    # Redaction is applied to complaint narratives only.
-                    # It is preliminary regex-based filtering, not comprehensive anonymization.
-
-                    # Redact retained narratives.
+                    # Apply the shared baseline privacy redactor.
                     cleaned_text = []
 
                     for text in chunk[
