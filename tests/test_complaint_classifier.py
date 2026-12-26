@@ -65,14 +65,12 @@ def test_predict_calculates_decision_margin(complaint_classifier):
         assert result[target]["decision_margin"] == pytest.approx(0.5)
 
 
-def test_predict_rejects_empty_narrative(complaint_classifier):
+@pytest.mark.parametrize("narrative", ["", "   "])
+def test_predict_rejects_empty_narrative(
+    complaint_classifier, narrative
+):
     with pytest.raises(ValueError, match="cannot be empty"):
-        complaint_classifier.predict("")
-
-
-def test_predict_rejects_whitespace_narrative(complaint_classifier):
-    with pytest.raises(ValueError, match="cannot be empty"):
-        complaint_classifier.predict("   ")
+        complaint_classifier.predict(narrative)
 
 
 @pytest.mark.parametrize("invalid_input", [None, 123, [], {}])

@@ -1,232 +1,152 @@
 # Model Card
 
-## 1. Model Overview
+## 1. Model Overview and Intended Use
 
 The Consumer Complaint Intelligence project uses three independent machine learning models to classify consumer complaint narratives.
 
-Each model predicts a different target:
+- **Product:** Identifies the financial product associated with a complaint.
+- **Issue:** Identifies the primary problem reported.
+- **Sub-issue:** Predicts a more specific problem category.
 
-- **Product classifier:** Identifies the financial product associated with a complaint.
-- **Issue classifier:** Identifies the primary issue described in a complaint.
-- **Sub-issue classifier:** Identifies a more specific issue category.
-
-All three models use TF-IDF text representations and Linear Support Vector Classification (LinearSVC).
-The models are designed to convert unstructured complaint narratives into structured classifications that can support complaint analysis and potential human-assisted review.
-
-## 2. Intended Use
+All three models use TF-IDF text features and scikit-learn LinearSVC classifiers.
 
 ### Intended Uses
 
-The models are intended for:
-
-- Experimental classification of historical consumer complaint narratives.
-- Supporting exploratory analysis of complaint categories.
-- Assisting human reviewers with preliminary complaint categorization.
-- Serving as a foundation for future complaint-intelligence and resolution-support capabilities.
+- Experimental classification of historical complaint narratives.
+- Exploratory analysis of complaint categories.
+- Preliminary categorization to support human review.
+- Foundation for complaint-intelligence applications.
 
 ### Out-of-Scope Uses
 
-The models should not be used to:
+The models must not be used to make financial, legal or regulatory decisions, determine complaint legitimacy, approve or reject claims, or replace qualified human review.
 
-- Make financial, legal, or regulatory decisions.
-- Determine whether a consumer complaint is valid or justified.
-- Automatically approve or reject financial claims.
-- Make decisions about consumers or financial institutions.
-- Provide financial or legal advice.
-- Replace qualified human review.
+Predictions are model-generated suggestions, not verified facts or professional advice.
 
-Predictions should be treated as model-generated suggestions rather than verified facts.
+## 2. Training Data
 
-## 3. Training Data
+The models use the historical CFPB Consumer Complaint Database, covering May 2018 through April 2021.
+Complaint narratives are the input features, with Product, Issue and Sub-issue used as independent classification targets.
 
-The models use the historical CFPB Consumer Complaint Database.
-Complaint narratives are used as input features, with Product, Issue, and Sub-issue serving as three independent classification targets.
+The final modeling datasets contain:
 
-For details about the dataset source, preparation, validation, filtering, and train-validation-test splits, see [Dataset Documentation](/docs/dataset.md).
+| **Target** | **Records** | **Classes** |
+| :-- | --- | --: |
+| Product | 373,159 | 9 |
+| Issue | 372,880 | 77 |
+| Sub-issue | 316,398 | 161 |
 
-## 4. Model Architecture and Configuration
+The datasets use stratified 70:15:15 train, validation and test splits, with random_state=42. Normalized narrative overlap between splits is checked during preparation.
 
-All three classifiers use a scikit-learn pipeline consisting of:
+See [Dataset Documentation](/docs/dataset.md) for source details, preprocessing, duplicate handling, filtering and reproducibility instructions.
 
-1. TF-IDF vectorization to transform complaint narratives into numerical text features.
-2. LinearSVC to perform multiclass classification.
+## 3. Model Architecture and Configuration
 
-Each target is trained independently.
+Each classifier is an independent scikit-learn pipeline containing:
 
-### Product Classifier
+1. **TF-IDF Vectorizer:** Converts complaint narratives into numerical text features.
+2. **LinearSVC:** Performs multiclass classification.
 
-| **Parameter** | **Configuration** |
+### Model Configurations
+
+| **Parameter** | **Product** | **Issue** | **Sub-issue** |
+| :-- | --- | --- | --- |
+| N-gram range | (1,3) | (1,2) | (1,2) |
+| min_df | 2 | 5 | 2 |
+| max_df | 0.95 | 0.95 | 0.95 |
+| max_features | None(unrestricted) | 300,000 | 300,000 |
+| C | 1.0 | 0.5 | 1.0 |
+| Class weighting | Balanced | None | None |
+| Vocabulary size | 4,646,398 | 4,646,398 | 4,646,398 |
+| Classes | 9 | 77 | 161 |
+
+All three classifiers use LinearSVC. Configurations were selected through target-specific experiments and validation.
+
+### Model Artifacts
+
+| **Target** | **Saved pipeline** |
 | :-- | --- |
-| Algorithm | LinearSVC |
-| Text representation |	TF-IDF |
-| N-gram range | (1, 3) |
-| Minimum document frequency | 2 |
-| Maximum document frequency | 0.95 |
-| Regularization parameter (C) | 1.0 |
-| Class weighting |	Balanced |
-| Number of classes | 9 |
-| Vocabulary size |	4,646,398 |
-| Model artifact | models/product/final/trigram_tfidf_linearsvc_c1_weighted.joblib |
+| Product | models/product/final/trigram_tfidf_linearsvc_c1_weighted.joblib |
+| Issue | models/issue/final/issue_linearsvc_300k_min_df5_c0.5.joblib |
+| Sub-issue | models/sub_issue/final/sub_issue_linearsvc.joblib |
 
-### Issue Classifier
+Each Joblib artifact contains the complete fitted TF-IDF and LinearSVC pipeline.
 
-| **Parameter** | **Configuration** |
-| :-- | --- |
-| Algorithm | LinearSVC |
-| Text representation |	TF-IDF |
-| N-gram range | (1, 2) |
-| Minimum document frequency | 5 |
-| Maximum features | 300,000 |
-| Maximum document frequency | 0.95 |
-| Regularization parameter (C) | 0.5 |
-| Class weighting |	Unweighted |
-| Number of classes | 77 |
-| Model artifact | models/issue/final/issue_linearsvc_300k_min_df5_c0.5.joblib |
+## 4. Evaluation Results
 
-### Sub-issue Classifier
-
-| **Parameter** | **Configuration** |
-| :-- | --- |
-| Algorithm | LinearSVC |
-| Text representation |	TF-IDF |
-| N-gram range | (1, 2) |
-| Minimum document frequency | 2 |
-| Maximum features | 300,000 |
-| Maximum document frequency | 0.95 |
-| Regularization parameter (C) | 1.0 |
-| Class weighting |	Unweighted |
-| Number of classes | 161 |
-| Model artifact | models/sub_issue/final/sub_issue_linearsvc.joblib |
-
-## 5. Evaluation
-
-Each model was evaluated on its corresponding held-out test set.
-
-The evaluation uses:
-
-- Accuracy
-- Macro-F1 score
-- Weighted-F1 score
-
-Macro-F1 is particularly important because it gives equal weight to each class, helping reveal performance on less frequent categories.
+Each model was evaluated on its corresponding held-out test set using Accuracy, Macro-F1 and Weighted-F1.
 
 ### Test Set Performance
 
 | **Metric** | **Product** | **Issue** | **Sub-issue** |
 | :-- | --- | --- | --- |
 | Test records | 55,974 | 55,932 | 47,460 |
-| Classes |	9 |	77 | 161 |
 | Accuracy | 86.66% | 64.32% | 55.04% |
 | Macro-F1 | 80.83% | 32.92% | 29.88% |
 | Weighted-F1 |	86.67% | 62.78% | 53.47% |
 
+Macro-F1 gives equal weight to each class, making it useful for identifying uneven performance across imbalanced categories.
+
 ### Performance Interpretation
-#### Product classifier
 
-The Product classifier achieves the strongest overall performance. Its accuracy and Macro-F1 indicate that it can distinguish the nine product categories relatively effectively.
+- **Product:** Strongest performance, with 86.66% accuracy and 80.83% Macro-F1 across nine classes.
+- **Issue:** Accuracy is 64.32%, but Macro-F1 is 32.92%, indicating uneven performance across 77 classes.
+- **Sub-issue:** Lowest performance, with 55.04% accuracy and 29.88% Macro-F1 across 161 classes.
 
-#### Issue classifier
+Product classification performs substantially better than the finer-grained Issue and Sub-issue tasks. Their lower Macro-F1 scores highlight difficulty with less frequent categories.
 
-The Issue classifier achieves 64.32% accuracy but has a considerably lower Macro-F1 of 32.92%. This indicates uneven performance across its 77 categories, particularly among less frequent classes.
+## 5. Prediction and Human Review
 
-#### Sub-issue classifier
+The inference component loads the three pipelines and independently generates predictions for a complaint narrative.
 
-The Sub-issue classifier has the lowest performance, with 55.04% accuracy and 29.88% Macro-F1 across 161 categories. The large number of classes and differences in category representation make this a more challenging classification task.
-
-The results show that Product classification is substantially more reliable than the finer-grained Issue and Sub-issue classifications.
-
-### 6. Prediction and Human Review
-The inference component loads the three trained pipelines and generates independent predictions for a complaint narrative.
-
-The prediction interface returns:
+For each target, it returns:
 
 - Predicted category.
 - Runner-up category.
-- Raw decision-score margin.
+- Raw decision-score margin between the two highest-scoring classes.
 
-The decision-score margin is calculated as the difference between the highest and second-highest class decision scores.
-A smaller margin can indicate greater ambiguity between the two leading predictions.
+The margin measures the separation between the leading class scores. A smaller margin may indicate greater ambiguity between the leading predictions.
 
 ### Important Considerations
 
 - LinearSVC decision scores are not calibrated probabilities.
-- A larger decision-score margin does not guarantee a correct prediction.
+- A larger margin does not guarantee a correct prediction.
 - Margin thresholds require further validation before operational use.
-- Human-review analysis is preliminary and should not be treated as a finalized review policy.
+- No finalized human-review policy has been established.
 
-The models should not automatically make consequential decisions based solely on their predictions or decision-score margins.
+Predictions and margins must not be used alone for consequential decisions.
 
-## 7. Limitations
+## 6. Limitations, Privacy and Responsible Use
 
-Dataset Limitations
+### Data and Model Limitations
 
-- The dataset covers May 2018 through April 2021 and is historical.
-- Only 42.23% of the raw complaint records contain narratives.
-- Category distributions are imbalanced.
-- Some rare Issue and Sub-issue categories were excluded from modeling.
-- Historical category distributions may not represent future complaint patterns.
-Model Limitations
-- The models rely on TF-IDF features and may not capture deeper semantic relationships.
-- Similar narratives may describe different issues depending on context.
-- Performance varies substantially between classification targets.
-- Issue and Sub-issue models have relatively low Macro-F1 scores.
-- The models may perform poorly on categories with limited training examples.
-- Changes in complaint language, financial products, and reporting practices may reduce performance over time.
+- The dataset covers May 2018 through April 2021 and may not represent current complaint patterns.
+- Only 42.23% of source records contain non-empty narratives.
+- Category distributions are imbalanced, and rare Issue and Sub-issue categories were excluded.
+- TF-IDF features may not capture deeper semantic relationships or contextual differences.
+- Performance varies substantially between classification targets, particularly for less frequent categories.
+- Changes in complaint language, products and reporting practices may reduce future performance.
 - Predictions do not establish the factual accuracy or legitimacy of a complaint.
 
 ### Privacy Limitations
 
-The preprocessing pipeline uses regular-expression-based redaction for selected patterns, including email addresses, US phone numbers, SSN-like strings, and long numeric sequences.
-This is preliminary redaction, not comprehensive anonymization. It may fail to detect names, addresses, or other identifying information.
-The models and associated workflows should not be assumed to guarantee protection against disclosure of personal information.
+The preprocessing pipeline applies preliminary regex-based redaction to selected patterns, including email addresses, US phone numbers, SSN-like strings and long numeric sequences.
 
-## 8. Fairness and Responsible Use
+This is not comprehensive anonymization. Names, addresses and other identifying information may remain, and false-positive matches are possible. The workflow does not guarantee protection against disclosure of personal information.
 
-The models learn patterns from historical complaint narratives and their associated labels. Consequently, they may reproduce biases or inconsistencies present in the source data.
+### Fairness and Responsible Use
 
-Potential concerns include:
+The models learn from historical narratives and labels, so they may reproduce biases or inconsistencies in the source data.
+Uneven category performance, underrepresented complaint types and ambiguous narratives can lead to incorrect predictions. Further evaluation across relevant categories and changing data distributions is necessary.
 
-- Uneven classification performance across categories.
-- Underrepresentation of certain complaint types.
-- Historical changes in product terminology and reporting practices.
-- Incorrect predictions caused by ambiguous or incomplete narratives.
+Human review is required before predictions are used in consequential workflows.
 
-Predictions should be reviewed by a human before being used in any consequential workflow.
-Further evaluation is needed to understand performance across relevant groups, categories, and changing data distributions.
+## 7. Reproducibility
 
-## 9. Reproducibility and Artifacts
+The repository contains the scripts and documentation for dataset preparation, model training, evaluation and inference. Reproducing the models requires the source dataset and the appropriate software environment.
 
-The project maintains separate training, experimentation, evaluation, and inference components.
+Raw datasets, processed datasets and trained model artifacts are excluded from public Git version control.
 
-The trained models are stored as serialized scikit-learn pipelines:
-```
-models/
-├── product/
-│   └── final/
-│       └── trigram_tfidf_linearsvc_c1_weighted.joblib
-├── issue/
-│   └── final/
-│       └── issue_linearsvc_300k_min_df5_c0.5.joblib
-└── sub_issue/
-    └── final/
-        └── sub_issue_linearsvc.joblib
-```
-The inference implementation is located under `src/inference/`.
+The three classifiers have been trained, evaluated and integrated into the inference application.
 
-The raw dataset, processed datasets, and trained model artifacts are excluded from public Git version control. The repository contains the code and documentation needed to reproduce the workflow, subject to access to the source dataset and the required software environment.
-
-## 10. Development Status
-
-The three classification models have been trained and evaluated, and an inference interface has been implemented and tested.
-
-An LLM-based complaint assistance component has also been developed, supporting four handling contexts: Regulator, Financial Company, Consumer Support, and Unspecified. Its structured responses are validated using Pydantic, and an initial qualitative evaluation has been conducted using synthetic complaint scenarios.
-
-The broader Consumer Complaint Intelligence and Resolution Assistant remains under development.
-
-Future work may include:
-
-- Improving factual consistency and context-specific LLM guidance.
-- Developing a source-grounded complaint resolution assistant.
-- Evaluating the complete system before considering deployment.
-
-The classification models and LLM assistance component are research and portfolio prototypes, not production-validated financial decision systems. The LLM evaluation is preliminary and does not establish real-world reliability or safety.
+The project also includes an implemented LLM-based complaint assistance component supporting four handling contexts: Regulator, Financial Company, Consumer Support and Unspecified. Its structured responses are validated using Pydantic, and an initial qualitative evaluation has been conducted using 16 synthetic responses.

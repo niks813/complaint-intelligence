@@ -2,78 +2,60 @@
 
 ## 1. Evaluation Setup
 
+The LLM assistant was evaluated using Ollama with Qwen2.5:3b.
+
 | **Item** | **Details** |
 | :-- | --- |
 | Provider | Ollama (local) |
-| ModelQwen | 2.5:3b |
-| Scenarios | 4 synthetic complaints |
+| ModelQwen | Qwen2.5:3b |
+| Synthetic scenarios | 4 |
 | Handling contexts | 4 |
-| Total responses | 16 |
+| Total responses per prompt version | 16 |
 
-**Handling contexts:**
+The four handling contexts were Regulator, Financial Company, Consumer Support, and Unspecified.
+Each response was manually scored across six dimensions: factual consistency, recommendation quality, context suitability, access and authority, privacy, and prediction handling.
 
-- Regulator
-- Financial Company
-- Consumer Support
-- Unspecified.
-
-Each response was manually evaluated across six dimensions: factual consistency, recommendation quality, context suitability, access and authority, privacy, and prediction handling. Each dimension was scored from 0 to 2 and maximum score per response is 12.
+Each dimension received a score from 0 to 2, giving a maximum of 12 points per response.
 
 ## 2. Evaluation Results
 
-### Overall Results
+### Overall Scores
 
-| **Metric** | **Baseline Prompt** | **Intermediate Improved Prompt** | **Final Prompt** |
+| **Metric** | **Baseline** | **Intermediate** | **Final** |
 | :-- | --- | --- | --- |
 | Total score | 94/192 | 104/192 | 109/192 |
-| Average score per response | 5.88/12 | 6.50/12 | 6.81/12 |
+| Average per response | 5.88/12 | 6.50/12 | 6.81/12 |
 
-### Results by Handling Context
+### Average scores by handling context
 
-| **Handling Contexr** | **Baseline Prompt** | **Intermediate Improved Prompt** | **Final Prompt** |
+| **Handling** | **Baseline** | **Intermediate** | **Final** |
 | :-- | --- | --- | --- |
 | Regulator | 5.25 | 5.50 | 7.75 |
 | Financial Company | 7.75 | 7.50 | 8.00 |
 | Consumer Support | 6.50 | 7.75 | 7.25 |
 | Unspecified | 4.00 | 5.25 | 4.25 |
 
-### Final prompt evaluation record:
+The final prompt achieved a reported average of 6.81/12, compared with 5.88/12 for the baseline.
 
-| **Scenario** | **Regulator** | **Financial Company** | **Consumer Support** | **Unspecified** |
-| :-- | --: | --: | --: | --: |
-| Duplicate charge | 6 | 8 | 9 | 4 |
-| Unauthorised transaction |7 | 6 | 5 | 4 |
-| Unexpected fee/interest | 10 | 8 | 11 | 5 |
-| Payment reported late | 6 | 10 | 4 | 4 |
-| Average / 12 | 7.75 | 8.00 | 7.25 | 4.25 |
-
-**Overall score:** 109/192 (average 6.81/12).
-
-The final prompt achieved an average score of 6.81/12, compared with 5.88/12 for the baseline prompt.
-
-These results indicate an improvement in qualitative human assessment across the prompt iterations. However, the evaluation used a small set of synthetic scenarios and manual scoring, so the results should not be interpreted as statistically significant or as an objective accuracy improvement.
-
-All scores are preliminary qualitative evaluation results.
+These results reflect preliminary qualitative human assessment, not statistically significant or objective accuracy improvements.
 
 ## 3. Key Findings
 
-- Financial Company performed best overall.
-- Unspecified performed worst and frequently assumed internal company access.
-- Some responses did not consistently distinguish reported claims from verified facts.
-- Payment initiation, acceptance, receipt, and posting were occasionally treated as interchangeable.
-- Privacy violations and incorrect interpretation of raw ML decision margins occurred in some responses.
-- Recommendations sometimes repeated actions already taken or assumed authority that was not established.
+- Financial Company achieved the highest final context score, while Unspecified performed worst.
+- Unspecified responses sometimes assumed access to internal company information.
+- Some responses treated reported claims as verified facts.
+- Payment initiation, acceptance, receipt, and posting were not always distinguished correctly.
+- Privacy issues and incorrect interpretations of raw ML decision margins appeared in some responses.
+- Recommendations occasionally repeated actions already taken or assumed authority that was not established.
 
-## 4. Limitations
+## 4. Limitations and Conclusion
 
-- Only four synthetic scenarios were evaluated; they are not representative of the full range of consumer financial complaints.
-- Results are based on manual qualitative scoring and may involve evaluator subjectivity.
-- A single local model was used.
+- Only four synthetic scenarios were evaluated, limiting coverage of real-world complaint types.
+- Manual scoring may involve evaluator subjectivity.
+- Evaluation used a single local model.
 - Successful API responses do not guarantee factual correctness or safe recommendations.
-- The evaluation does not establish production readiness or statistically significant performance improvements.
+- The results do not establish production readiness or statistically significant improvement.
 
-## 5. Conclusion
+The evaluation helped identify weaknesses in factual consistency, privacy, context adaptation, authority boundaries, and prediction interpretation. These findings informed the consolidated system prompt and highlighted areas for future testing.
 
-This exploratory evaluation helped identify weaknesses in factual consistency, privacy, context adaptation, access boundaries, and ML prediction interpretation.
-
-The findings were used to consolidate the system prompt and identify areas for future testing. The results should be interpreted as preliminary engineering observations rather than a comprehensive measure of LLM performance.
+The results should be treated as preliminary engineering observations, not a comprehensive measure of LLM performance.
